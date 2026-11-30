@@ -290,8 +290,6 @@ public partial class Response2
                 [global::ProtoBuf.ProtoMember(15, Name = "group_point_boost")]
                 public float GpBoostRate { get; set; }
                 
-                [global::ProtoBuf.ProtoMember(16)]
-                public float p16 { get; set; } = 1.5f;
             }
 
             [global::ProtoBuf.ProtoContract()]
