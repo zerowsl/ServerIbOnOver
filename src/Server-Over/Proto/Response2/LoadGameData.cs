@@ -50,8 +50,8 @@ public partial class Response2
         [global::ProtoBuf.ProtoMember(10025, Name = @"mst_mobile_suit_id")] // 25
         public uint[] MstMobileSuitIds { get; set; }
 
-        [global::ProtoBuf.ProtoMember(7)] // 27
-        public WeeklyRankInfo _weekly_rank_info { get; set; } = new();
+        [global::ProtoBuf.ProtoMember(7, Name = @"weekly_rank_info", IsRequired = true)] // 27
+        public WeeklyRankInfo _weekly_rank_info { get; set; }
 
         [global::ProtoBuf.ProtoMember(8, Name = @"training_time_limit", IsRequired = true)] // 30
         public uint TrainingTimeLimit { get; set; }
@@ -241,10 +241,10 @@ public partial class Response2
                 => global::ProtoBuf.Extensible.GetExtensionObject(ref __pbn__extensionData, createIfMissing);
 
             [global::ProtoBuf.ProtoMember(1, Name = @"weekly_rank_no", IsRequired = true)]
-            public uint WeeklyRankNo { get; set; } = 1;
+            public uint WeeklyRankNo { get; set; }
 
             [global::ProtoBuf.ProtoMember(2, Name = @"weekly_rank_course_id", IsRequired = true)]
-            public uint WeeklyRankCourseId { get; set; } = 1;
+            public uint WeeklyRankCourseId { get; set; }
 
         }
 

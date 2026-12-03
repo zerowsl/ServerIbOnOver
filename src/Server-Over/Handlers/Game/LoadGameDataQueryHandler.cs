@@ -76,6 +76,14 @@ public class LoadGameDataQuery2Handler(IMediator mediator, IOptions<CardServerCo
 		r2.load_game_data.on_vs_info ??= new(); //!? 也会影响stages
 		r2.load_game_data.Stages = _config.CustomConfigs.p36_stages ?? [1u, 0u];
 
+        if (r2.load_game_data._weekly_rank_info == null)
+        {
+            r2.load_game_data._weekly_rank_info = (new()
+            {
+                WeeklyRankNo = 0,
+                WeeklyRankCourseId = 0
+            });
+        }
         
         if (_config.CustomConfigs != null && _config.CustomConfigs.PLvBoostPointBonus > 0)
         {
