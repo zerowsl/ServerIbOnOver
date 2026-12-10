@@ -1,5 +1,5 @@
 ﻿{
-  "CardServerConfig": {
+  "MatchServerConfig": {
     "GameConfigurations": {
       "FesConfigurations": {
         "MondayType": "DualSelect",
@@ -50,7 +50,7 @@
 	  
           // 0 is '2v2' or '1+cpu vs 1+cpu'
           // 1 is '2 vs 2cpu', 配置为1时需要关闭'Match2'配置
-          "MatchMode": 1,
+          "MatchMode": 1, 
           
           // (试验性)'class-match'时,玩家匹配限制方式..
           //    0 is no limit as default
@@ -63,5 +63,8 @@
       }
 
     }
-  }
+  }, 
+  
+  // 用于类似权限访问一些公开的api
+  "AdminTk": ""
 }

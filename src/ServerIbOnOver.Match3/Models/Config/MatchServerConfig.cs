@@ -2,9 +2,9 @@
 
 namespace ServerOver.Models.Config;
 
-public class CardServerConfig
+public class MatchServerConfig
 {
-    public const string CARD_SERVER_SECTION = "CardServerConfig";
+    public const string MATCH_SERVER_SECTION = "MatchServerConfig";
     
     //public bool DisableTelop { get; set; } = false;
     //public uint MaxReplaySaveSlotPerPlayer { get; set; }

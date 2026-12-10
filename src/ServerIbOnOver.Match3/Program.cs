@@ -5,20 +5,22 @@ using ServerOver;
 using ServerOver.BackgroundServices.Match3;
 using ServerOver.Caches;
 using ServerOver.Models.Config;
+using ServerOver.Web;
 
 Log.Logger = new LoggerConfiguration()
     .WriteTo.Console()
     .CreateBootstrapLogger();
 
 Log.Information("+=====================================+");
-Log.Information("+             exvs2-match3            +");
+Log.Information("+          exvs2-match3 for ib        +");
+Log.Information("+              by zerowsl             +");
 Log.Information("+                                     +");
 Log.Information("+ Disclaimer:                         +");
 Log.Information("+ FREE SOFTWARE, BEWARE OF SCAMMERS!  +");
 Log.Information("+ IF YOU PAID, YOU ARE BEING SCAMMED! +");
 Log.Information("+=====================================+");
 
-Log.Information("Match Server starting...");
+Log.Information("Match server starting...");
 
 try
 {
@@ -26,13 +28,12 @@ try
     Console.Title = GlobalVars.Title;
 
     var configurationsDirectory = Path.Combine(Directory.GetCurrentDirectory(), "Configurations");
-    Log.Information($"cfg-dir='{configurationsDirectory}'");
 
     builder.Configuration.AddJsonFile($"{configurationsDirectory}/kestrel.json", optional: false)
         .AddJsonFile($"{configurationsDirectory}/log.json", optional: false)
         .AddJsonFile($"{configurationsDirectory}/server.json", optional: false, reloadOnChange: true);
 
-    builder.Services.Configure<CardServerConfig>(builder.Configuration.GetSection(CardServerConfig.CARD_SERVER_SECTION));
+    builder.Services.Configure<MatchServerConfig>(builder.Configuration.GetSection(MatchServerConfig.MATCH_SERVER_SECTION));
 
     // Add services to the container.
     builder.Host.UseSerilog((context, configuration) =>
@@ -54,8 +55,8 @@ try
         c.DocInclusionPredicate((docName, description) => true);
     });
 
-    if (bool.TryParse(builder.Configuration["CardServerConfig:CustomConfigs:LocalMatchingConfigs:Enable"], out var b1) && b1 
-        && bool.TryParse(builder.Configuration["CardServerConfig:CustomConfigs:LocalMatchingConfigs:Match3:Enable"], out var b2) && b2)
+    if (bool.TryParse(builder.Configuration["MatchServerConfig:CustomConfigs:LocalMatchingConfigs:Enable"], out var b1) && b1 
+        && bool.TryParse(builder.Configuration["MatchServerConfig:CustomConfigs:LocalMatchingConfigs:Match3:Enable"], out var b2) && b2)
     {
         builder.Services.AddHostedService<Match3BgService>();
     }
@@ -68,24 +69,24 @@ try
 
     builder.Services.AddHttpContextAccessor();
     
-    builder.Services.AddHttpClient(string.Empty, (client) =>
-    {
-        client.Timeout = new TimeSpan(0, 0, 10);
-    })
-    .ConfigurePrimaryHttpMessageHandler((sp) => new SocketsHttpHandler() 
-    {
-        UseProxy = false,
-        SslOptions = new()
-        {
-            RemoteCertificateValidationCallback = (sender, certificate, chain, errors) => true
-        }
-    });
+    //builder.Services.AddHttpClient(string.Empty, (client) =>
+    //{
+    //    client.Timeout = new TimeSpan(0, 0, 10);
+    //})
+    //.ConfigurePrimaryHttpMessageHandler((sp) => new SocketsHttpHandler() 
+    //{
+    //    UseProxy = false,
+    //    SslOptions = new()
+    //    {
+    //        RemoteCertificateValidationCallback = (sender, certificate, chain, errors) => true
+    //    }
+    //});
     
     var app = builder.Build();
     
-    var config = app.Services.GetRequiredService<IOptions<CardServerConfig>>().Value;
-    GlobalVars.Init(config);
-    Log.Information("Card server config: {@Config}", config.ToString());
+    var config = app.Services.GetRequiredService<IOptions<MatchServerConfig>>().Value;
+    GlobalVars.Init(builder.Configuration, config);
+    Log.Information("Match server config: {@Config}", config.ToString());
     
     app.UseSerilogRequestLogging(options =>
     {
@@ -113,11 +114,8 @@ try
 
 
 	app.MapControllers();
+
     app.UseStaticFiles();
-    //app.MapFallbackToFile("test/index");
-    //app.UseWhen(
-    //    context => context.Request.Path.StartsWithSegments("/sys/servlet/PowerOn", StringComparison.InvariantCulture),
-    //    applicationBuilder => applicationBuilder.UseAllNetRequestMiddleware());
     app.UseStatusCodePages(context =>
     {
         var code = context.HttpContext.Response.StatusCode;
