@@ -1,5 +1,5 @@
 ﻿{
-  "CardServerConfig": {
+  "MatchServerConfig": {
     "GameConfigurations": {
       "FesConfigurations": {
         "MondayType": "DualSelect",
@@ -63,5 +63,8 @@
       }
 
     }
-  }
+  }, 
+  
+  // 用于类似权限访问一些公开的api
+  "AdminTk": ""
 }
