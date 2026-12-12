@@ -68,11 +68,8 @@
         //2, 2 // 进入关卡后黑屏
         //1, 1, 2 // 进入关卡后黑屏
 
-        // stage1-3, 正常选择难度,能连玩stage
-        //1, 0
-        1, 0, 0 // use this as default
-        //2, 1, 0
-        //3, 2, 1, 0
+        // stage1-3, 正常选择难度,有难度EX,能连玩stage
+        1, 1, 1 // use this as default
       ],
       
       "Eab352": true, 

@@ -4,7 +4,7 @@ namespace ServerOver;
 
 internal static partial class GlobalVars
 {
-	internal const string Version = "1.4.4";
+	internal const string Version = "1.4.4.1";
     internal const string Title0 = $"ServerIbOnOver v{Version}";
     internal const string Title = $"ib刷卡服务魔改ob系列.单机有限版.v{Version} - 自由软件,免费使用,提防倒卖,小心受骗";
 	internal const string LogFangDaoMai = "自由軟件，免費使用，提防倒賣，小心受騙 !!!";
@@ -18,7 +18,7 @@ internal static partial class GlobalVars
 
 	internal const uint ClassRankGrade = 3;
 	internal static readonly int[] ExRankNums = [1, 618, 520, 61, 51, 52, 53, 233, 486, 505, 607, 287, 315, 88, 20, 110, 666, 17, 996, 999, 8, 616, 864, 0];
-	internal static uint PatternId { get; private set; } = 0;
+	internal static uint PatternId { get; private set; }
 	internal const uint DefaultRateRange = 1000;
 	internal static uint RateDiff { get; private set; }
 	internal const uint MinClassGradeMinRate1 = 16;

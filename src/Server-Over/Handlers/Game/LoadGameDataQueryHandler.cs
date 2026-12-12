@@ -74,7 +74,7 @@ public class LoadGameDataQuery2Handler(IMediator mediator, IOptions<CardServerCo
         var r2 = r.ToResponse2();
 		
 		r2.load_game_data.on_vs_info ??= new(); //!? 也会影响stages
-		r2.load_game_data.Stages = _config.CustomConfigs.p36_stages ?? [1u, 0u];
+		r2.load_game_data.Stages = _config.CustomConfigs.p36_stages ?? [1u, 1u, 1u];
 
         if (r2.load_game_data._weekly_rank_info == null)
         {

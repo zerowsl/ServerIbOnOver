@@ -2320,6 +2320,18 @@
     "Category": ""
   },
   {
+    "Id": 360,
+    "Value": "Extreme∞ランキング100位以内",
+    "Existence": "IB",
+    "Category": ""
+  },
+  {
+    "Id": 361,
+    "Value": "Extreme∞ランキング1000位以内",
+    "Existence": "IB",
+    "Category": ""
+  },
+  {
     "Id": 380,
     "Value": "1機体で機体熟練度★LEGEND",
     "Existence": "IB",
