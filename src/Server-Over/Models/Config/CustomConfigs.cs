@@ -11,6 +11,7 @@ public sealed class CustomConfigs
 
     public uint[]? p36_stages { get; set; } = null;
 	
+	public bool EabTriadCpuShowSelectOptions { get; set; } = false;
 	public bool EabTriadGroup { get; set; } = false;
 	public bool EnableForceToSoloWhenSaveQuickStartInfoIfGameModeIs7 { get; set; } = false;
     

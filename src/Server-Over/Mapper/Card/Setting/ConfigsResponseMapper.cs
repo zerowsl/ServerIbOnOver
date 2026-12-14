@@ -12,6 +12,10 @@ public static partial class ConfigsResponseMapper
         nameof(ConfigsResponse.MaxFavouriteMs)
     )]
 	[MapProperty(
+		nameof(CardServerConfig.CustomConfigs.EabTriadCpuShowSelectOptions),
+        nameof(ConfigsResponse.EnableTriadCpuShowSelectOptions)
+    )]
+	[MapProperty(
 		nameof(CardServerConfig.CustomConfigs.EabTriadGroup),
         nameof(ConfigsResponse.EnableTriadGroup)
     )]

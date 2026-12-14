@@ -105,27 +105,81 @@
                     <MudItem xs="12">
                         <MudPaper Outlined="true" Class="pa-4" Style="border: 1px solid var(--mud-palette-gray-default);">
                             <MudGrid>
-                                <MudItem xs="24" sm="12">
-                                    <MudText>以下3个选项, 可以加强队友cpu能力. 暂填数字, 0代表不启用..</MudText>
-                                </MudItem>
-                                <MudItem xs="8" sm="4">
-                                    <MudNumericField @bind-Value="CustomizeCardContext.CpuTriadPartner.Skill1" T="uint"
-                                                      Immediate="true" HideSpinButtons="true"
-                                                      Variant="Variant.Outlined"
-                                                      Label="选项1" />
-                                </MudItem>
-                                <MudItem xs="8" sm="4">
-                                    <MudNumericField @bind-Value="CustomizeCardContext.CpuTriadPartner.Skill2" T="uint"
-                                                      Immediate="true" HideSpinButtons="true"
-                                                      Variant="Variant.Outlined"
-                                                      Label="选项2" />
-                                </MudItem>
-                                <MudItem xs="8" sm="4">
-                                    <MudNumericField @bind-Value="CustomizeCardContext.CpuTriadPartner.Skill3" T="uint"
-                                                      Immediate="true" HideSpinButtons="true"
-                                                      Variant="Variant.Outlined"
-                                                      Label="选项3" />
-                                </MudItem>
+                                @if (!CommonDataService.GetConfigs().EnableTriadCpuShowSelectOptions) 
+                                {
+                                    <MudItem xs="24" sm="12">
+                                        <MudText>以下3个选项, 可以加强队友cpu能力. 暂填数字, 0代表不启用..</MudText>
+                                    </MudItem>
+                                    <MudItem xs="8" sm="4">
+                                        <MudNumericField @bind-Value="CustomizeCardContext.CpuTriadPartner.Skill1" T="uint"
+                                                          Immediate="true" HideSpinButtons="true"
+                                                          Variant="Variant.Outlined"
+                                                          Label="选项1" />
+                                    </MudItem>
+                                    <MudItem xs="8" sm="4">
+                                        <MudNumericField @bind-Value="CustomizeCardContext.CpuTriadPartner.Skill2" T="uint"
+                                                          Immediate="true" HideSpinButtons="true"
+                                                          Variant="Variant.Outlined"
+                                                          Label="选项2" />
+                                    </MudItem>
+                                    <MudItem xs="8" sm="4">
+                                        <MudNumericField @bind-Value="CustomizeCardContext.CpuTriadPartner.Skill3" T="uint"
+                                                          Immediate="true" HideSpinButtons="true"
+                                                          Variant="Variant.Outlined"
+                                                          Label="选项3" />
+                                    </MudItem>
+                                } 
+                                else 
+                                {
+                                    <MudItem xs="24" sm="12">
+                                        <MudText>以下3个选项, 可以加强队友cpu能力..</MudText>
+                                    </MudItem>
+                                    <MudItem xs="8" sm="4">
+                                        <MudSelect @bind-Value="CustomizeCardContext.CpuTriadPartner.Skill1" T="uint"
+                                                   Label="选项1" Variant="Variant.Outlined">
+                                            @for (var i = 0u; i < 8u; i++)
+                                            {
+                                                var _i = i;
+                                                <MudSelectItem Value="@_i">
+                                                    <div style="display: flex; align-items: center; gap: 15px;">
+                                                        <span>@_i</span>
+                                                        <img src="images/triad/route/@(_i).webp" style="width: 30px; height: 30px;" />
+                                                    </div>
+                                                </MudSelectItem>
+                                            }
+                                        </MudSelect>
+                                    </MudItem>
+                                    <MudItem xs="8" sm="4">
+                                        <MudSelect @bind-Value="CustomizeCardContext.CpuTriadPartner.Skill2" T="uint"
+                                                   Label="选项2" Variant="Variant.Outlined">
+                                            @for (var i = 0u; i < 8u; i++)
+                                            {
+                                                var _i = i;
+                                                <MudSelectItem Value="@_i">
+                                                    <div style="display: flex; align-items: center; gap: 15px;">
+                                                        <span>@_i</span>
+                                                        <img src="images/triad/route/@(_i).webp" style="width: 30px; height: 30px;" />
+                                                    </div>
+                                                </MudSelectItem>
+                                            }
+                                        </MudSelect>
+                                    </MudItem>
+                                    <MudItem xs="8" sm="4">
+                                        <MudSelect @bind-Value="CustomizeCardContext.CpuTriadPartner.Skill3" T="uint"
+                                                   Label="选项3" Variant="Variant.Outlined">
+                                            @for (var i = 0u; i < 8u; i++)
+                                            {
+                                                var _i = i;
+                                                <MudSelectItem Value="@_i">
+                                                    <div style="display: flex; align-items: center; gap: 15px;">
+                                                        <span>@_i</span>
+                                                        <img src="images/triad/route/@(_i).webp" style="width: 30px; height: 30px;" />
+                                                    </div>
+                                                </MudSelectItem>
+                                            }
+                                        </MudSelect>
+                                    </MudItem>
+                                }
                             </MudGrid>
                         </MudPaper>
                     </MudItem>

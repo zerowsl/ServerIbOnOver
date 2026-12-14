@@ -135,7 +135,7 @@
 @code{
     static IEnumerable<IdValuePair> GetGamePadStyles()
     {
-        yield return new() { Id = 0, Value = "无手柄 (默认键盘)" };
+        yield return new() { Id = 0, Value = "无 (默认键盘)" };
         yield return new() { Id = 1, Value = "Lite Type" };
         yield return new() { Id = 2, Value = "Normal Type (Default)" };
         yield return new() { Id = 3, Value = "Normal Type (Custom)" };
@@ -144,7 +144,7 @@
     static IEnumerable<IdValuePair> GetCommandDispConfigs()
     {
         yield return new() { Id = 0, Value = "OFF" };
-        yield return new() { Id = 1, Value = "按键" };
+        yield return new() { Id = 1, Value = "街机按键" };
         yield return new() { Id = 2, Value = "操作名" };
     }
 }
