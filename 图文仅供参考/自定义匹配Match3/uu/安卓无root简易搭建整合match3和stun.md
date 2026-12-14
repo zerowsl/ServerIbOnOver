@@ -2,7 +2,7 @@
 
 # 安卓无root简易搭建整合match3和stun
 
-1. 安卓无root的容器app，可以安装这个[Podroid](https://github.com/ExTV/Podroid)最新版 <br>
+1. 安卓无root的容器app，可以安装这个[Podroid](https://github.com/ExTV/Podroid/releases)最新版 <br>
    安装后自带docker和docker-compose ..
 
 2. 安装app后设置，记得[打开端口和打开下载文件夹共享](../../stun/适配安卓arm64架构下的docker容器版/Podroid打开端口.jpg) <br>
