@@ -7,9 +7,9 @@ using ServerOver.Persistence;
 
 namespace ServerOver.Handlers.Game;
 
-public partial class LoadClassMatchCommand2Handler // : IRequestHandler<LoadClassMatchCommand, Response>
+public partial class LoadClassMatchCommand2Handler : IRequestHandler<LoadClassMatchCommand, Response>
 {    
-    internal Task<Response> HandleOb(LoadClassMatchCommand2 command, CancellationToken cancellationToken)
+    public Task<Response> HandleOb(LoadClassMatchCommand2 command, CancellationToken cancellationToken)
     {
         var request = command.Request;
 

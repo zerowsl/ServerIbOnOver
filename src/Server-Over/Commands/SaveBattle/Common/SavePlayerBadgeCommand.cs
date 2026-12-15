@@ -35,12 +35,8 @@ public class SavePlayerBadgeCommand(ServerDbContext context,
         if (playerBadgeData.BadgeExp < 0)
         {
             playerBadgeData.BadgeExp = 0;
-
-            //playerBadgeData.BadgeId = playerBadgeData.BadgeId == 0u ? 0u : (playerBadgeData.BadgeId - 1u);
         }
 
-        // 徽章升级会延迟保存..
-        // 连续游戏第2次保存或者gameover时..
         if (badgeDomain.BadgeIdAfter != null && badgeDomain.BadgeIdAfter != playerBadgeData.BadgeId)
         {
             playerBadgeData.BadgeId = badgeDomain.BadgeIdAfter.Value;
