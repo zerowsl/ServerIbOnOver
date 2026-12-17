@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using Newtonsoft.Json;
@@ -11,45 +11,36 @@ namespace ServerOver.Handlers.Game;
 
 public record PreSaveReplayCommand(Request Request, string BaseAddress) : IRequest<Response>;
 
-public class PreSaveReplayCommandHandler : IRequestHandler<PreSaveReplayCommand, Response>
+public class PreSaveReplayCommandHandler(ILogger<PreSaveReplayCommandHandler> logger, ServerDbContext context, IOptions<CardServerConfig> options) : IRequestHandler<PreSaveReplayCommand, Response>
 {
-    private readonly ILogger<PreSaveReplayCommandHandler> _logger;
-    private readonly ServerDbContext _context;
-    private readonly CardServerConfig _config;
+    private readonly CardServerConfig _config = options.Value;
 
-    public PreSaveReplayCommandHandler(ILogger<PreSaveReplayCommandHandler> logger, ServerDbContext context, IOptions<CardServerConfig> options)
-    {
-        _logger = logger;
-        _context = context;
-        _config = options.Value;
-    }
-
-    public Task<Response> Handle(PreSaveReplayCommand request, CancellationToken cancellationToken)
+    public ValueTask<Response> Handle(PreSaveReplayCommand request, CancellationToken cancellationToken)
     {
         var preSaveRequest = request.Request.pre_save_replay;
 
         if (preSaveRequest.MobileUserId == 0)
         {
-            _logger.LogInformation("Seemingly an auto upload from LM, best estimating related player...");
+            logger.LogInformation("Seemingly an auto upload from LM, best estimating related player...");
             return HandleForAutoUpload(request, preSaveRequest);
         }
 
         return HandleForPlayerUpload(request, preSaveRequest);
     }
 
-    private Task<Response> HandleForAutoUpload(PreSaveReplayCommand request, Request.PreSaveReplay preSaveRequest)
+    private ValueTask<Response> HandleForAutoUpload(PreSaveReplayCommand request, Request.PreSaveReplay preSaveRequest)
     {
         var filename = preSaveRequest.MobileUserId + "_" + preSaveRequest.PlayedAt;
 
         preSaveRequest.Pilots.ForEach(pilot =>
         {
-            var cardProfile = _context.CardProfiles
+            var cardProfile = context.CardProfiles
                 .Include(x => x.SharedUploadReplays)
                 .FirstOrDefault(x => x.Id == pilot.PilotId && x.UserName.ToLower().Contains(pilot.PlayerName.ToLower()));
 
             if (cardProfile is null)
             {
-                _logger.LogInformation("Skip for ({playerId}) {userName}, because seemingly not in this server",
+                logger.LogInformation("Skip for ({playerId}) {userName}, because seemingly not in this server",
                     pilot.PilotId, pilot.PlayerName);
                 return;
             }
@@ -71,10 +62,10 @@ public class PreSaveReplayCommandHandler : IRequestHandler<PreSaveReplayCommand,
                 BattleClass = preSaveRequest.BattleClass
             });
 
-            _context.SaveChanges();
+            context.SaveChanges();
         });
 
-        return Task.FromResult(new Response
+        return ValueTask.FromResult(new Response
         {
             Type = request.Request.Type,
             RequestId = request.Request.RequestId,
@@ -87,9 +78,9 @@ public class PreSaveReplayCommandHandler : IRequestHandler<PreSaveReplayCommand,
         });
     }
 
-    private Task<Response> HandleForPlayerUpload(PreSaveReplayCommand request, Request.PreSaveReplay preSaveRequest)
+    private ValueTask<Response> HandleForPlayerUpload(PreSaveReplayCommand request, Request.PreSaveReplay preSaveRequest)
     {
-        var cardProfile = _context.CardProfiles
+        var cardProfile = context.CardProfiles
             .Include(x => x.UploadReplays)
             .FirstOrDefault(x => x.Id == preSaveRequest.MobileUserId);
 
@@ -100,7 +91,7 @@ public class PreSaveReplayCommandHandler : IRequestHandler<PreSaveReplayCommand,
 
         if (cardProfile.UploadReplays.Count == _config.MaxReplaySaveSlotPerPlayer)
         {
-            return Task.FromResult(new Response
+            return ValueTask.FromResult(new Response
             {
                 Type = request.Request.Type,
                 RequestId = request.Request.RequestId,
@@ -120,7 +111,7 @@ public class PreSaveReplayCommandHandler : IRequestHandler<PreSaveReplayCommand,
 
         if (existingReplay is not null)
         {
-            return Task.FromResult(new Response
+            return ValueTask.FromResult(new Response
             {
                 Type = request.Request.Type,
                 RequestId = request.Request.RequestId,
@@ -150,9 +141,9 @@ public class PreSaveReplayCommandHandler : IRequestHandler<PreSaveReplayCommand,
             BattleClass = preSaveRequest.BattleClass
         });
 
-        _context.SaveChanges();
+        context.SaveChanges();
 
-        return Task.FromResult(new Response
+        return ValueTask.FromResult(new Response
         {
             Type = request.Request.Type,
             RequestId = request.Request.RequestId,

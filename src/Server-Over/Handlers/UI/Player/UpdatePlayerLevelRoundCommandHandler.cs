@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using ServerOver.Persistence;
 using WebUIOver.Shared.Dto.Request;
 using WebUIOver.Shared.Dto.Response;
@@ -16,7 +16,7 @@ public class UpdatePlayerLevelRoundCommandHandler : IRequestHandler<UpdatePlayer
         _context = context;
     }
 
-    public Task<BasicResponse> Handle(UpdatePlayerLevelRoundCommand request, CancellationToken cancellationToken)
+    public ValueTask<BasicResponse> Handle(UpdatePlayerLevelRoundCommand request, CancellationToken cancellationToken)
     {
         var updateRequest = request.Request;
         
@@ -33,7 +33,7 @@ public class UpdatePlayerLevelRoundCommandHandler : IRequestHandler<UpdatePlayer
 
         //if (playerLevel.PrestigeId >= 3)
         //{
-        //    return Task.FromResult(new BasicResponse
+        //    return ValueTask.FromResult(new BasicResponse
         //    {
         //        Success = true
         //    });
@@ -41,7 +41,7 @@ public class UpdatePlayerLevelRoundCommandHandler : IRequestHandler<UpdatePlayer
 
         if (playerLevel.PlayerLevelId < 1000)
         {
-            return Task.FromResult(new BasicResponse
+            return ValueTask.FromResult(new BasicResponse
             {
                 Success = true
             });
@@ -54,7 +54,7 @@ public class UpdatePlayerLevelRoundCommandHandler : IRequestHandler<UpdatePlayer
         
         _context.SaveChanges();
 
-        return Task.FromResult(new BasicResponse
+        return ValueTask.FromResult(new BasicResponse
         {
             Success = true
         });

@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using nue.protocol.exvs;
 using ServerOver.Utils;
 
@@ -9,7 +9,7 @@ public record LoadRankingQuery2(Request Request) : IRequest<Response2>;
 public class LoadRankingQuery2Handler(ILogger<LoadRankingQuery2Handler> logger) 
     : IRequestHandler<LoadRankingQuery2, Response2>
 {
-    public Task<Response2> Handle(LoadRankingQuery2 request, CancellationToken cancellationToken)
+    public ValueTask<Response2> Handle(LoadRankingQuery2 request, CancellationToken cancellationToken)
     {
         var loadRanking = new Response2.LoadRanking();
 
@@ -20,7 +20,7 @@ public class LoadRankingQuery2Handler(ILogger<LoadRankingQuery2Handler> logger)
         LoadVsRouteBattle(loadRanking, loadRankingRequest);
         //...
 
-        return Task.FromResult(new Response2
+        return ValueTask.FromResult(new Response2
         {
             Type = request.Request.Type,
             RequestId = request.Request.RequestId,

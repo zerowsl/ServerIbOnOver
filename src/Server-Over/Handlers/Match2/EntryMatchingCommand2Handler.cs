@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using Microsoft.Extensions.Options;
 using nue.protocol.mms;
 using ServerOver.Caches;
@@ -15,7 +15,7 @@ public class EntryMatchingCommand2Handler(IMatchingCache matchingCache, ICardIdP
 {
     readonly CardServerConfig _cardServerConfig = options.Value;
 
-    public async Task<Response> Handle(EntryMatchingCommand2 cmd, CancellationToken cancellationToken)
+    public async ValueTask<Response> Handle(EntryMatchingCommand2 cmd, CancellationToken cancellationToken)
     {
 		var request = cmd.Request;
 		

@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using Microsoft.Extensions.Options;
 using nue.protocol.exvs;
 using ServerOver.Caches;
@@ -23,7 +23,7 @@ public class SaveVsmResultCommandHandler(ILogger<SaveVsmResultCommandHandler> lo
 {
     private readonly CardServerConfig _config = options.Value;
 
-    public async Task<Response> Handle(SaveVsmResultCommand request, CancellationToken cancellationToken)
+    public async ValueTask<Response> Handle(SaveVsmResultCommand request, CancellationToken cancellationToken)
     {
         var sessionId = request.Request.save_vsm_result.SessionId;
         var cardId = request.Request.save_vsm_result.PilotId;

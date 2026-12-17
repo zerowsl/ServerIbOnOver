@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using ServerOver.Mapper.Card.Titles;
@@ -20,7 +20,7 @@ public class UpdateAllFavouriteMsCommandHandler(ServerDbContext context, IOption
 {
     private readonly CardServerConfig _config = options.Value;
 
-    public Task<BasicResponse> Handle(UpdateAllFavouriteMsCommand request, CancellationToken cancellationToken)
+    public ValueTask<BasicResponse> Handle(UpdateAllFavouriteMsCommand request, CancellationToken cancellationToken)
     {
         var updateRequest = request.Request;
 
@@ -56,7 +56,7 @@ public class UpdateAllFavouriteMsCommandHandler(ServerDbContext context, IOption
         
         context.SaveChanges();
 
-        return Task.FromResult(new BasicResponse
+        return ValueTask.FromResult(new BasicResponse
         {
             Success = true
         });

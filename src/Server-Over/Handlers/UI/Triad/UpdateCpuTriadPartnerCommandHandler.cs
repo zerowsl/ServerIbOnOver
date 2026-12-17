@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using ServerOver.Persistence;
 using WebUIOver.Shared.Dto.Request;
 using WebUIOver.Shared.Dto.Response;
@@ -7,20 +7,13 @@ namespace ServerOver.Handlers.UI.Triad;
 
 public record UpdateCpuTriadPartnerCommand(UpdateCpuTriadPartnerRequest Request) : IRequest<BasicResponse>;
 
-public class UpdateCpuTriadPartnerCommandHandler : IRequestHandler<UpdateCpuTriadPartnerCommand, BasicResponse>
+public class UpdateCpuTriadPartnerCommandHandler(ServerDbContext context) : IRequestHandler<UpdateCpuTriadPartnerCommand, BasicResponse>
 {
-    private readonly ServerDbContext _context;
-    
-    public UpdateCpuTriadPartnerCommandHandler(ServerDbContext context)
-    {
-        _context = context;
-    }
-
-    public Task<BasicResponse> Handle(UpdateCpuTriadPartnerCommand request, CancellationToken cancellationToken)
+    public ValueTask<BasicResponse> Handle(UpdateCpuTriadPartnerCommand request, CancellationToken cancellationToken)
     {
         var updateRequest = request.Request;
         
-        var cardProfile = _context.CardProfiles
+        var cardProfile = context.CardProfiles
             .FirstOrDefault(x => x.AccessCode == updateRequest.AccessCode && x.ChipId == updateRequest.ChipId);
         
         if (cardProfile == null)
@@ -28,7 +21,7 @@ public class UpdateCpuTriadPartnerCommandHandler : IRequestHandler<UpdateCpuTria
             throw new NullReferenceException("Card Profile is invalid");
         }
 
-        var triadPartner = _context.TriadPartnerDbSet
+        var triadPartner = context.TriadPartnerDbSet
             .First(x => x.CardProfile == cardProfile);
         
         triadPartner.MstMobileSuitId = updateRequest.CpuTriadPartner.MobileSuitId;
@@ -49,9 +42,9 @@ public class UpdateCpuTriadPartnerCommandHandler : IRequestHandler<UpdateCpuTria
         triadPartner.GroupEmblemPartsId = updateRequest.CpuTriadPartner.GroupEmblemPartsId;
         triadPartner.GroupEmblemEffectId = updateRequest.CpuTriadPartner.GroupEmblemEffectId;
         
-        _context.SaveChanges();
+        context.SaveChanges();
 
-        return Task.FromResult(new BasicResponse
+        return ValueTask.FromResult(new BasicResponse
         {
             Success = true
         });

@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using ServerOver.Mapper.QuickStarts;
 using ServerOver.Persistence;
 using WebUIOver.Shared.Dto.Common;
@@ -10,7 +10,7 @@ public record GetQuickStartProfileCommand(string AccessCode, string ChipId) : IR
 
 public class GetQuickStartProfileCommandHandler(ServerDbContext context) : IRequestHandler<GetQuickStartProfileCommand, QuickStartProfile>
 {
-    public Task<QuickStartProfile> Handle(GetQuickStartProfileCommand request, CancellationToken cancellationToken)
+    public ValueTask<QuickStartProfile> Handle(GetQuickStartProfileCommand request, CancellationToken cancellationToken)
     {
         var cardProfile = context.CardProfiles
             .FirstOrDefault(x => x.AccessCode == request.AccessCode && x.ChipId == request.ChipId);
@@ -30,6 +30,6 @@ public class GetQuickStartProfileCommandHandler(ServerDbContext context) : IRequ
         };
 
         var r = profile.ToQuickStartProfile();
-        return Task.FromResult(r);
+        return ValueTask.FromResult(r);
     }
 }

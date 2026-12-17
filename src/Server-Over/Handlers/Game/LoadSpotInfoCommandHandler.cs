@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using Microsoft.Extensions.Options;
 using nue.protocol.exvs;
 using ServerOver.Models.Config;
@@ -7,16 +7,11 @@ namespace ServerOver.Handlers.Game;
 
 public record LoadSpotInfoCommand(Request Request) : IRequest<Response>;
 
-public class LoadSpotInfoCommandHandler : IRequestHandler<LoadSpotInfoCommand, Response>
+public class LoadSpotInfoCommandHandler(IOptions<CardServerConfig> options) : IRequestHandler<LoadSpotInfoCommand, Response>
 {
-    private readonly CardServerConfig _config;
-    
-    public LoadSpotInfoCommandHandler(IOptions<CardServerConfig> options)
-    {
-        _config = options.Value;
-    }
-    
-    public Task<Response> Handle(LoadSpotInfoCommand request, CancellationToken cancellationToken)
+    private readonly CardServerConfig _config = options.Value;
+
+    public ValueTask<Response> Handle(LoadSpotInfoCommand request, CancellationToken cancellationToken)
     {
         var loadSpotInfoResponse = new Response
         {
@@ -27,7 +22,7 @@ public class LoadSpotInfoCommandHandler : IRequestHandler<LoadSpotInfoCommand, R
 
         if (_config.DisableTelop)
         {
-            return Task.FromResult(loadSpotInfoResponse);
+            return ValueTask.FromResult(loadSpotInfoResponse);
         }
         
         loadSpotInfoResponse.load_spot_info = new Response.LoadSpotInfo()
@@ -40,6 +35,6 @@ public class LoadSpotInfoCommandHandler : IRequestHandler<LoadSpotInfoCommand, R
             InfbarSwitch = true
         };
         
-        return Task.FromResult(loadSpotInfoResponse);
+        return ValueTask.FromResult(loadSpotInfoResponse);
     }
 }

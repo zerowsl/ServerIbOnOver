@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using nue.protocol.exvs;
 using ServerOver.Persistence;
 
@@ -6,16 +6,9 @@ namespace ServerOver.Handlers.Game;
 
 public record SaveChargeCommand(Request Request) : IRequest<Response>;
 
-public class SaveChargeCommandHandler : IRequestHandler<SaveChargeCommand, Response>
+public class SaveChargeCommandHandler(ServerDbContext context) : IRequestHandler<SaveChargeCommand, Response>
 {
-    private readonly ServerDbContext _context;
-
-    public SaveChargeCommandHandler(ServerDbContext context)
-    {
-        _context = context;
-    }
-    
-    public Task<Response> Handle(SaveChargeCommand request, CancellationToken cancellationToken)
+    public ValueTask<Response> Handle(SaveChargeCommand request, CancellationToken cancellationToken)
     {
         var response = new Response
         {
@@ -24,6 +17,6 @@ public class SaveChargeCommandHandler : IRequestHandler<SaveChargeCommand, Respo
             Error = Error.Success,
         };
         
-        return Task.FromResult(response);
+        return ValueTask.FromResult(response);
     }
 }

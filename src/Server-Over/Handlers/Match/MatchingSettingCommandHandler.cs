@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using nue.protocol.mms;
 
 namespace ServerOver.Handlers.Match;
@@ -7,7 +7,7 @@ public record MatchingSettingCommand(Request Request) : IRequest<Response>;
 
 public class MatchingSettingCommandHandler : IRequestHandler<MatchingSettingCommand, Response>
 {
-    public Task<Response> Handle(MatchingSettingCommand request, CancellationToken cancellationToken)
+    public ValueTask<Response> Handle(MatchingSettingCommand request, CancellationToken cancellationToken)
     {
         var response = new Response
         {
@@ -16,6 +16,6 @@ public class MatchingSettingCommandHandler : IRequestHandler<MatchingSettingComm
             Code = ErrorCode.Success
         };
 
-        return Task.FromResult(response);
+        return ValueTask.FromResult(response);
     }
 }

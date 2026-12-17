@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using Microsoft.EntityFrameworkCore;
 using ServerOver.Models.Cards.Team;
 using ServerOver.Persistence;
@@ -19,7 +19,7 @@ public class UpsertCustomizeTeamCommandHandler : IRequestHandler<UpsertCustomize
         _context = context;
     }
 
-    public Task<BasicResponse> Handle(UpsertCustomizeTeamCommand request, CancellationToken cancellationToken)
+    public ValueTask<BasicResponse> Handle(UpsertCustomizeTeamCommand request, CancellationToken cancellationToken)
     {
         var updateRequest = request.Request;
         
@@ -34,7 +34,7 @@ public class UpsertCustomizeTeamCommandHandler : IRequestHandler<UpsertCustomize
         
         if (updateRequest.Teams.Count == 0)
         {
-            return Task.FromResult(new BasicResponse
+            return ValueTask.FromResult(new BasicResponse
             {
                 Success = true
             });
@@ -94,7 +94,7 @@ public class UpsertCustomizeTeamCommandHandler : IRequestHandler<UpsertCustomize
         
         _context.SaveChanges();
         
-        return Task.FromResult(new BasicResponse
+        return ValueTask.FromResult(new BasicResponse
         {
             Success = true
         });

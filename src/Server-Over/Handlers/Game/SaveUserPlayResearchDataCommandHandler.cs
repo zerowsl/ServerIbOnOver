@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using nue.protocol.exvs;
 using ServerOver.Caches;
 using ServerOver.Commands.SaveBattle;
@@ -16,7 +16,7 @@ public class SaveUserPlayResearchDataCommandHandler(ServerDbContext context, IVs
     ILogger<SaveUserPlayResearchDataCommandHandler> logger) 
     : IRequestHandler<SaveUserPlayResearchDataCommand, Response>
 {
-    public async Task<Response> Handle(SaveUserPlayResearchDataCommand request, CancellationToken cancellationToken)
+    public async ValueTask<Response> Handle(SaveUserPlayResearchDataCommand request, CancellationToken cancellationToken)
     {
         var research = request.Request.save_user_play_research_data!;
         var sessionId = research.SessionId;
@@ -38,11 +38,8 @@ public class SaveUserPlayResearchDataCommandHandler(ServerDbContext context, IVs
         SetContext4PlayerBadgeDomain(battleResultContext, research);
 
         List<ISaveBattleDataCommand> cmds = [
-            // 真正保存 Vs.RouteBattle Data
             new SaveIbVsRouteBattleStageTrueDataCommand(vsrbStageDataCache),
 
-            // 徽章升级会延迟保存..
-            // 连续游戏第2次保存或者gameover时..
             new SavePlayerBadgeCommand(context, logger),
         ];
         foreach (var cmd in cmds) 

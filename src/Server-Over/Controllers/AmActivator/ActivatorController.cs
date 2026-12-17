@@ -1,10 +1,9 @@
-﻿using MediatR;
+﻿using Mediator;
+using Microsoft.AspNetCore.Mvc;
 using ServerOver.Dtos.Request.AmActivator;
 using ServerOver.Dtos.Response.AmActivator;
 
 namespace ServerOver.Controllers.AmActivator;
-
-using Microsoft.AspNetCore.Mvc;
 
 [ApiController]
 [Route("mucha_activation")]

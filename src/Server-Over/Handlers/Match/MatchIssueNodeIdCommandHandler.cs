@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using Microsoft.Extensions.Caching.Memory;
 using nue.protocol.mms;
 using ServerOver.Persistence;
@@ -7,18 +7,9 @@ namespace ServerOver.Handlers.Match;
 
 public record MatchIssueNodeIdCommand(Request Request) : IRequest<Response>;
 
-public class MatchIssueNodeIdCommandHandler : IRequestHandler<MatchIssueNodeIdCommand, Response>
+public class MatchIssueNodeIdCommandHandler(IMemoryCache memoryCache, ServerDbContext context) : IRequestHandler<MatchIssueNodeIdCommand, Response>
 {
-    private readonly IMemoryCache _memoryCache;
-    private readonly ServerDbContext _context;
-    
-    public MatchIssueNodeIdCommandHandler(IMemoryCache memoryCache, ServerDbContext context)
-    {
-        _memoryCache = memoryCache;
-        _context = context;
-    }
-    
-    public Task<Response> Handle(MatchIssueNodeIdCommand request, CancellationToken cancellationToken)
+    public ValueTask<Response> Handle(MatchIssueNodeIdCommand request, CancellationToken cancellationToken)
     {
         var nodeList = new List<uint> { 1 };
         
@@ -33,6 +24,6 @@ public class MatchIssueNodeIdCommandHandler : IRequestHandler<MatchIssueNodeIdCo
             }
         };
 
-        return Task.FromResult(response);
+        return ValueTask.FromResult(response);
     }
 }

@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using ServerOver.Common.Utils;
 using ServerOver.Dtos.Request;
 using ServerOver.Models.Cards;
@@ -21,7 +21,7 @@ public class GetAllBareboneCardCommandHandler : IRequestHandler<GetAllBareboneCa
         _context = context;
     }
 
-    public async Task<PaginatedList<BareboneCardProfile>> Handle(GetAllBareboneCardCommand request, CancellationToken cancellationToken)
+    public async ValueTask<PaginatedList<BareboneCardProfile>> Handle(GetAllBareboneCardCommand request, CancellationToken cancellationToken)
     {
         var getAllRequest = request.Request;
         var searchKeyword = getAllRequest.SearchKeyword;

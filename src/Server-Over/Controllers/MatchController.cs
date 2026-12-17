@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using Microsoft.AspNetCore.Mvc;
 using nue.protocol.mms;
 using ServerOver.Handlers.Match;

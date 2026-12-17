@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using Microsoft.EntityFrameworkCore;
 using ServerOver.Mapper.Card.MobileSuit;
 using ServerOver.Persistence;
@@ -18,7 +18,7 @@ public class GetUsedMobileSuitDataCommandHandler : IRequestHandler<GetUsedMobile
         _context = context;
     }
     
-    public Task<List<MsSkillGroup>> Handle(GetUsedMobileSuitDataCommand request, CancellationToken cancellationToken)
+    public ValueTask<List<MsSkillGroup>> Handle(GetUsedMobileSuitDataCommand request, CancellationToken cancellationToken)
     {
         var cardProfile = _context.CardProfiles
             .Include(x => x.MobileSuits)
@@ -36,6 +36,6 @@ public class GetUsedMobileSuitDataCommandHandler : IRequestHandler<GetUsedMobile
             result.Add(msSkill.ToMSSkillGroupDto());
         }
 
-        return Task.FromResult(result);
+        return ValueTask.FromResult(result);
     }
 }

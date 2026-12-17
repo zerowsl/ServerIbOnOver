@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using ServerOver.Mapper.Card.Titles;
@@ -18,7 +18,7 @@ public class GetAllFavouriteMsCommandHandler(ServerDbContext context, IOptions<C
 {
     private readonly CardServerConfig _config = options.Value;
 
-    public Task<List<FavouriteMs>> Handle(GetAllFavouriteMsCommand request, CancellationToken cancellationToken)
+    public ValueTask<List<FavouriteMs>> Handle(GetAllFavouriteMsCommand request, CancellationToken cancellationToken)
     {
         var cardProfile = context.CardProfiles
             .FirstOrDefault(x => x.AccessCode == request.AccessCode && x.ChipId == request.ChipId);
@@ -51,6 +51,6 @@ public class GetAllFavouriteMsCommandHandler(ServerDbContext context, IOptions<C
             )
             .ToList();
         
-        return Task.FromResult(favouriteMsList);
+        return ValueTask.FromResult(favouriteMsList);
     }
 }

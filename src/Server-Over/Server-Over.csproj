@@ -31,8 +31,11 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="ErrorOr" Version="2.1.1" />
-    <PackageReference Include="MediatR" Version="12.4.1" />
+    <PackageReference Include="Mediator.Abstractions" Version="3.0.2" />
+    <PackageReference Include="Mediator.SourceGenerator" Version="3.0.2">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers</IncludeAssets>
+    </PackageReference>
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Server" Version="10.0.15" />
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.15" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite.Core" Version="10.0.15" />
@@ -42,7 +45,7 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
     <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="10.0.3" />
-    <PackageReference Include="MinimalApis.Extensions" Version="0.11.0" />
+    <!--<PackageReference Include="protobuf-net" Version="3.4.51" />-->
     <PackageReference Include="protobuf-net.AspNetCore" Version="3.4.40" />
     <!--<PackageReference Include="Quartz" Version="3.7.0" />-->
     <!--<PackageReference Include="Quartz.Extensions.Hosting" Version="3.7.0" />-->

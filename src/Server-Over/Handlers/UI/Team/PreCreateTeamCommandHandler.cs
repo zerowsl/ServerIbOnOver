@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using Microsoft.EntityFrameworkCore;
 using ServerOver.Models.Cards.Team;
 using ServerOver.Persistence;
@@ -19,7 +19,7 @@ public class PreCreateTeamCommandHandler : IRequestHandler<PreCreateTeamCommand,
         _context = context;
     }
     
-    public Task<PreCreateTeamResponse> Handle(PreCreateTeamCommand request, CancellationToken cancellationToken)
+    public ValueTask<PreCreateTeamResponse> Handle(PreCreateTeamCommand request, CancellationToken cancellationToken)
     {
         var preCreateTeamRequestRequest = request.Request;
         
@@ -34,7 +34,7 @@ public class PreCreateTeamCommandHandler : IRequestHandler<PreCreateTeamCommand,
         
         if (cardProfile.TagTeamDatas.Count >= 20)
         {
-            return Task.FromResult(new PreCreateTeamResponse
+            return ValueTask.FromResult(new PreCreateTeamResponse
             {
                 Success = true,
                 NewTeamId = 0
@@ -62,7 +62,7 @@ public class PreCreateTeamCommandHandler : IRequestHandler<PreCreateTeamCommand,
 
         if (existingTeam is not null)
         {
-            return Task.FromResult(new PreCreateTeamResponse
+            return ValueTask.FromResult(new PreCreateTeamResponse
             {
                 Success = true,
                 NewTeamId = 0
@@ -88,7 +88,7 @@ public class PreCreateTeamCommandHandler : IRequestHandler<PreCreateTeamCommand,
 
         _context.SaveChanges();
         
-        return Task.FromResult(new PreCreateTeamResponse
+        return ValueTask.FromResult(new PreCreateTeamResponse
         {
             Success = true,
             NewTeamId = (uint) newTeam.Id,

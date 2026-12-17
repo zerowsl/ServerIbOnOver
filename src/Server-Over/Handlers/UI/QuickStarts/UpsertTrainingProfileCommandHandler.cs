@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using ServerOver.Persistence;
 using WebUIOver.Shared.Dto.Request;
 using WebUIOver.Shared.Dto.Response;
@@ -10,7 +10,7 @@ public record UpsertQuickStartProfileCommand(UpdateQuickStartProfileRequest Requ
 
 public class UpsertQuickStartProfileCommandHandler(ServerDbContext context) : IRequestHandler<UpsertQuickStartProfileCommand, BasicResponse>
 {
-    public Task<BasicResponse> Handle(UpsertQuickStartProfileCommand request, CancellationToken cancellationToken)
+    public ValueTask<BasicResponse> Handle(UpsertQuickStartProfileCommand request, CancellationToken cancellationToken)
     {
         var updateRequest = request.Request;
 
@@ -38,7 +38,7 @@ public class UpsertQuickStartProfileCommandHandler(ServerDbContext context) : IR
         else context.QuickStartInfoDbSet.Update(profile);
         context.SaveChanges();
 
-        return Task.FromResult(new BasicResponse
+        return ValueTask.FromResult(new BasicResponse
         {
             Success = true
         });

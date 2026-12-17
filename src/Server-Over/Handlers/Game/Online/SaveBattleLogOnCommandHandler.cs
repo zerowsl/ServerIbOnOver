@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using nue.protocol.exvs;
 using ServerOver.Caches;
 using ServerOver.Persistence;
@@ -12,7 +12,7 @@ public class SaveBattleLogOnCommandHandler(ServerDbContext context,
     ILogger<SaveBattleLogOnCommandHandler> logger) 
     : IRequestHandler<SaveBattleLogOnCommand, Response>
 {
-    public async Task<Response> Handle(SaveBattleLogOnCommand request, CancellationToken cancellationToken)
+    public async ValueTask<Response> Handle(SaveBattleLogOnCommand request, CancellationToken cancellationToken)
     {
         await cardIdPcbSerialCache.TryAddOrUpdateByGameRequest(request.Request);
 

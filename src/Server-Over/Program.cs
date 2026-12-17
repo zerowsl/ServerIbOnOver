@@ -40,7 +40,7 @@ try
 
     builder.Services.AddOptions<CardServerConfig>()
         .Bind(builder.Configuration.GetSection(CardServerConfig.CARD_SERVER_SECTION))
-        .ValidateMiniValidation()
+        //.ValidateMiniValidation()
         .ValidateOnStart();
 
     // Add services to the container.
@@ -49,9 +49,11 @@ try
         configuration.WriteTo.Console().ReadFrom.Configuration(context.Configuration);
     });
 
-    builder.Services.AddMediatR(cfg => {
-        cfg.RegisterServicesFromAssembly(typeof(Program).Assembly);
+	builder.Services.AddMediator(options => 
+    {
+        options.ServiceLifetime = ServiceLifetime.Transient;
     });
+	
     builder.Services.AddControllers().AddProtoBufNet();
 
     builder.Services.AddDbContext<ServerDbContext>(options => 
@@ -60,6 +62,7 @@ try
             o => o.UseQuerySplittingBehavior(QuerySplittingBehavior.SplitQuery)
         )
     );
+	
     // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
     builder.Services.AddEndpointsApiExplorer();
 

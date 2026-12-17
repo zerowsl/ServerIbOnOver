@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using nue.protocol.exvs;
 
 namespace ServerOver.Handlers.Game;
@@ -7,14 +7,14 @@ public record LoadBlackListQuery(Request Request) : IRequest<Response>;
 
 public class LoadBlackListQueryHandler : IRequestHandler<LoadBlackListQuery, Response>
 {
-    public Task<Response> Handle(LoadBlackListQuery request, CancellationToken cancellationToken)
+    public ValueTask<Response> Handle(LoadBlackListQuery request, CancellationToken cancellationToken)
     {
-        return Task.FromResult(new Response
+        return ValueTask.FromResult(new Response
         {
             Type = request.Request.Type,
             RequestId = request.Request.RequestId,
             Error = Error.Success,
-            load_black_list = new Response.LoadBlackList
+            load_black_list = new()
             {
                 ThresholdDelayedRtt = 300,
                 DelayPermitCondition = 300,

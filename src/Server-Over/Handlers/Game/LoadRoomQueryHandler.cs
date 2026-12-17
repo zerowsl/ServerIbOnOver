@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using nue.protocol.exvs;
 
 namespace ServerOver.Handlers.Game;
@@ -7,7 +7,7 @@ public record LoadRoomQuery(Request Request) : IRequest<Response>;
 
 public class LoadRoomQueryHandler : IRequestHandler<LoadRoomQuery, Response>
 {
-    public Task<Response> Handle(LoadRoomQuery request, CancellationToken cancellationToken)
+    public ValueTask<Response> Handle(LoadRoomQuery request, CancellationToken cancellationToken)
     {
         var loadRoom = new Response.LoadRoom();
         
@@ -140,7 +140,7 @@ public class LoadRoomQueryHandler : IRequestHandler<LoadRoomQuery, Response>
             });
         }
         
-        return Task.FromResult(new Response
+        return ValueTask.FromResult(new Response
         {
             Type = request.Request.Type,
             RequestId = request.Request.RequestId,

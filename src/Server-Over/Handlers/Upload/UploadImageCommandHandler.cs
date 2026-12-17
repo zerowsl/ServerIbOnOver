@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using Microsoft.EntityFrameworkCore;
 using ServerOver.Models.Cards;
 using ServerOver.Models.Cards.Upload;
@@ -8,25 +8,16 @@ namespace ServerOver.Handlers.Upload;
 
 public record UploadImageCommand(string CardId, string AccessToken, HttpRequest HttpRequest) : IRequest<string>;
 
-public class UploadImageCommandHandler : IRequestHandler<UploadImageCommand, string>
+public class UploadImageCommandHandler(ServerDbContext context, IConfiguration config) : IRequestHandler<UploadImageCommand, string>
 {
-    private readonly ServerDbContext _context;
-    private readonly IConfiguration _config;
-
-    public UploadImageCommandHandler(ServerDbContext context, IConfiguration config)
+    public async ValueTask<string> Handle(UploadImageCommand request, CancellationToken cancellationToken)
     {
-        _context = context;
-        _config = config;
-    }
-    
-    public async Task<string> Handle(UploadImageCommand request, CancellationToken cancellationToken)
-    {
-        if (_config.GetValue<bool>("CardServerConfig:IgnoreUploadSaving"))
+        if (config.GetValue<bool>("CardServerConfig:IgnoreUploadSaving"))
         {
             return await Task.FromResult("Done");
         }
         
-        var cardProfile = _context.CardProfiles
+        var cardProfile = context.CardProfiles
             .Include(x => x.UploadImages)
             .FirstOrDefault(x => x.Id.ToString() == request.CardId 
                  && x.UploadToken == request.AccessToken 
@@ -60,7 +51,7 @@ public class UploadImageCommandHandler : IRequestHandler<UploadImageCommand, str
         cardProfile.UploadToken = Guid.NewGuid().ToString("n").Substring(0, 16);
         cardProfile.UploadTokenExpiry = DateTime.Now;
         
-        _context.SaveChanges();
+        context.SaveChanges();
 
         return await Task.FromResult("Done");
     }

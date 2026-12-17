@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using ServerOver.Persistence;
 using WebUIOver.Shared.Dto.Message;
 using WebUIOver.Shared.Dto.Request;
@@ -18,7 +18,7 @@ public class UpsertCustomMessagesCommandHandler : IRequestHandler<UpsertCustomMe
         _context = context;
     }
 
-    public Task<BasicResponse> Handle(UpsertCustomMessagesCommand request, CancellationToken cancellationToken)
+    public ValueTask<BasicResponse> Handle(UpsertCustomMessagesCommand request, CancellationToken cancellationToken)
     {
         var updateRequest = request.Request;
         
@@ -65,7 +65,7 @@ public class UpsertCustomMessagesCommandHandler : IRequestHandler<UpsertCustomMe
         
         _context.SaveChanges();
 
-        return Task.FromResult(new BasicResponse
+        return ValueTask.FromResult(new BasicResponse
         {
             Success = true
         });

@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using Microsoft.Extensions.Options;
 using nue.protocol.exvs;
 using ServerOver.Commands.LoadCard;
@@ -25,7 +25,7 @@ public class LoadCardQuery2Handler(ILogger<LoadCardQuery2Handler> _logger, Serve
 {
     private readonly CardServerConfig _configs = options.Value;
 
-    private Task<(Response, CardProfile)> HandleOb(Request request, CancellationToken cancellationToken)
+    private ValueTask<(Response, CardProfile)> HandleOb(Request request, CancellationToken cancellationToken)
     {
         var response = new Response
         {
@@ -42,7 +42,7 @@ public class LoadCardQuery2Handler(ILogger<LoadCardQuery2Handler> _logger, Serve
         if (cardProfile == null)
         {
             response.Error = Error.ErrServer;
-            return Task.FromResult((response, cardProfile!));
+            return ValueTask.FromResult((response, cardProfile!));
         }
 
         var pilotDataGroup = new Response.LoadCard.PilotDataGroup()
@@ -118,10 +118,10 @@ public class LoadCardQuery2Handler(ILogger<LoadCardQuery2Handler> _logger, Serve
             mobile_user_group = mobileUserGroup,
         };
 
-        return Task.FromResult((response, cardProfile));
+        return ValueTask.FromResult((response, cardProfile));
     }
 
-    public async Task<Response2> Handle(LoadCardQuery2 request, CancellationToken cancellationToken)
+    public async ValueTask<Response2> Handle(LoadCardQuery2 request, CancellationToken cancellationToken)
     {
         var (r, cardProfile) = await HandleOb(request.Request, cancellationToken);
         var r2 = r.ToResponse2();
@@ -136,11 +136,11 @@ public class LoadCardQuery2Handler(ILogger<LoadCardQuery2Handler> _logger, Serve
         
         List<ILoadCard2Command> cmds2 = [
             // pilot_data_group
-            new LoadIbHighScoreInfosCommand(_context), // 刷卡后，开启stage高难度
+            new LoadIbHighScoreInfosCommand(_context),
 
             // mobile_user_group
-            new LoadIbVsRouteBattleDataCommand(baseAddress, _context), // 加载ib街机模式中断再开的(ui)数据
-            new LoadQuickStartInfoCommand(_context), // load快速启动
+            new LoadIbVsRouteBattleDataCommand(baseAddress, _context),
+            new LoadQuickStartInfoCommand(_context),
             new LoadOnCompeUserInfoCommand(_context, _configs.CustomConfigs)
         ];
         foreach (var command in cmds2)

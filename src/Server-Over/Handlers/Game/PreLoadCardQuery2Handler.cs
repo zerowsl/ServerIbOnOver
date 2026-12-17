@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using nue.protocol.exvs;
@@ -17,7 +17,7 @@ public record PreLoadCardQuery2(Request Request) : IRequest<Response2>;
 
 public partial class PreLoadCardQuery2Handler
 {
-    private async Task<(Response, CardProfile)> HandleOb(Request request, CancellationToken cancellationToken)
+    private async ValueTask<(Response, CardProfile)> HandleOb(Request request, CancellationToken cancellationToken)
     {
         var response = new Response
         {
@@ -69,7 +69,7 @@ public partial class PreLoadCardQuery2Handler
         return (response, newCardProfile);
     }
 
-    private async Task<(Response, CardProfile)> ReadAndReturn(Request.PreLoadCard preLoadCardRequest, CardProfile cardProfile,
+    private async ValueTask<(Response, CardProfile)> ReadAndReturn(Request.PreLoadCard preLoadCardRequest, CardProfile cardProfile,
         string sessionId, Response response)
     {
         _logger.LogInformation("Card exists for ChipId = {ChipId}, Now reading from Database",
@@ -167,7 +167,7 @@ public partial class PreLoadCardQuery2Handler(ILogger<PreLoadCardQuery2Handler> 
 {
     private readonly CardServerConfig _config = options.Value;
 
-    public async Task<Response2> Handle(PreLoadCardQuery2 request, CancellationToken cancellationToken)
+    public async ValueTask<Response2> Handle(PreLoadCardQuery2 request, CancellationToken cancellationToken)
     {
         var (r, cardProfile) = await HandleOb(request.Request, cancellationToken);
         var r2 = r.ToResponse2();

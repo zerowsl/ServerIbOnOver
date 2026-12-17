@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using Microsoft.EntityFrameworkCore;
 using ServerOver.Models.Cards.Titles.User;
 using ServerOver.Persistence;
@@ -20,7 +20,7 @@ public class UpdateBasicProfileCommandHandler : IRequestHandler<UpdateBasicProfi
         _context = context;
     }
 
-    public Task<BasicResponse> Handle(UpdateBasicProfileCommand request, CancellationToken cancellationToken)
+    public ValueTask<BasicResponse> Handle(UpdateBasicProfileCommand request, CancellationToken cancellationToken)
     {
         var updateRequest = request.Request;
 
@@ -80,7 +80,7 @@ public class UpdateBasicProfileCommandHandler : IRequestHandler<UpdateBasicProfi
         
         _context.SaveChanges();
 
-        return Task.FromResult(new BasicResponse
+        return ValueTask.FromResult(new BasicResponse
         {
             Success = true
         });

@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using nue.protocol.exvs;
 using ServerOver.Persistence;
 
@@ -6,25 +6,16 @@ namespace ServerOver.Handlers.Game.Online;
 
 public record CheckCommunicationQuery(Request Request) : IRequest<Response>;
 
-public class CheckCommunicationQueryHandler : IRequestHandler<CheckCommunicationQuery, Response>
+public class CheckCommunicationQueryHandler(ILogger<CheckCommunicationQueryHandler> logger, ServerDbContext context) : IRequestHandler<CheckCommunicationQuery, Response>
 {
-    private readonly ILogger<CheckCommunicationQueryHandler> _logger;
-    private readonly ServerDbContext _context;
-    
-    public CheckCommunicationQueryHandler(ILogger<CheckCommunicationQueryHandler> logger, ServerDbContext context)
+    public ValueTask<Response> Handle(CheckCommunicationQuery request, CancellationToken cancellationToken)
     {
-        _logger = logger;
-        _context = context;
-    }
-    
-    public Task<Response> Handle(CheckCommunicationQuery request, CancellationToken cancellationToken)
-    {
-        return Task.FromResult(new Response
+        return ValueTask.FromResult(new Response
         {
             Type = request.Request.Type,
             RequestId = request.Request.RequestId,
             Error = Error.Success,
-            check_communication = new Response.CheckCommunication()
+            check_communication = new()
         });
     }
 }

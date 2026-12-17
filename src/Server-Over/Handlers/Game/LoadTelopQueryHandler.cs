@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using Microsoft.Extensions.Options;
 using nue.protocol.exvs;
 using ServerOver.Models.Config;
@@ -7,16 +7,11 @@ namespace ServerOver.Handlers.Game;
 
 public record LoadTelopQuery(Request Request) : IRequest<Response>;
 
-public class LoadTelopQueryHandler : IRequestHandler<LoadTelopQuery, Response>
+public class LoadTelopQueryHandler(IOptions<CardServerConfig> options) : IRequestHandler<LoadTelopQuery, Response>
 {
-    private readonly CardServerConfig _config;
-    
-    public LoadTelopQueryHandler(IOptions<CardServerConfig> options)
-    {
-        _config = options.Value;
-    }
-    
-    public Task<Response> Handle(LoadTelopQuery request, CancellationToken cancellationToken)
+    private readonly CardServerConfig _config = options.Value;
+
+    public ValueTask<Response> Handle(LoadTelopQuery request, CancellationToken cancellationToken)
     {
         var response = new Response
         {
@@ -27,7 +22,7 @@ public class LoadTelopQueryHandler : IRequestHandler<LoadTelopQuery, Response>
 
         if (_config.DisableTelop)
         {
-            return Task.FromResult(response);
+            return ValueTask.FromResult(response);
         }
 
         response.load_telop = new Response.LoadTelop
@@ -36,6 +31,6 @@ public class LoadTelopQueryHandler : IRequestHandler<LoadTelopQuery, Response>
             TelopData = GlobalVars.LogFangDaoMai
         };
 
-        return Task.FromResult(response);
+        return ValueTask.FromResult(response);
     }
 }

@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using nue.protocol.exvs;
 
 namespace ServerOver.Handlers.Game;
@@ -7,7 +7,7 @@ public record LoadRankMatchQuery(Request Request) : IRequest<Response>;
 
 public class LoadRankMatchQueryHandler : IRequestHandler<LoadRankMatchQuery, Response>
 {
-    public Task<Response> Handle(LoadRankMatchQuery query, CancellationToken cancellationToken)
+    public ValueTask<Response> Handle(LoadRankMatchQuery query, CancellationToken cancellationToken)
     {
         var request = query.Request;
         
@@ -274,6 +274,6 @@ public class LoadRankMatchQueryHandler : IRequestHandler<LoadRankMatchQuery, Res
             load_rank_match = rankMatch
         };
         
-        return Task.FromResult(response);
+        return ValueTask.FromResult(response);
     }
 }

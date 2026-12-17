@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using Microsoft.EntityFrameworkCore;
 using nue.protocol.exvs;
 using ServerOver.Mapper.Card.Titles.User;
@@ -9,18 +9,9 @@ namespace ServerOver.Handlers.Game.Tournament;
 
 public record LoadMeetingCardCommand(Request Request) : IRequest<Response>;
 
-public class LoadMeetingCardCommandHandler : IRequestHandler<LoadMeetingCardCommand, Response>
+public class LoadMeetingCardCommandHandler(ILogger<LoadMeetingCardCommandHandler> logger, ServerDbContext context) : IRequestHandler<LoadMeetingCardCommand, Response>
 {
-    private readonly ILogger<LoadMeetingCardCommandHandler> _logger;
-    private readonly ServerDbContext _context;
-
-    public LoadMeetingCardCommandHandler(ILogger<LoadMeetingCardCommandHandler> logger, ServerDbContext context)
-    {
-        _logger = logger;
-        _context = context;
-    }
-
-    public Task<Response> Handle(LoadMeetingCardCommand query, CancellationToken cancellationToken)
+    public ValueTask<Response> Handle(LoadMeetingCardCommand query, CancellationToken cancellationToken)
     {
         var request = query.Request;
         
@@ -36,25 +27,25 @@ public class LoadMeetingCardCommandHandler : IRequestHandler<LoadMeetingCardComm
         var accessCode = loadMeetingCardRequest.AccessCode;
         var chipId = loadMeetingCardRequest.ChipId;
 
-        var cardProfile = _context.CardProfiles
+        var cardProfile = context.CardProfiles
             .FirstOrDefault(x => x.AccessCode == accessCode && x.ChipId == chipId);
 
         if (cardProfile is null)
         {
             response.Error = Error.ErrServer;
-            return Task.FromResult(response);
+            return ValueTask.FromResult(response);
         }
 
-        var playerLevel = _context.PlayerLevelDbSet
+        var playerLevel = context.PlayerLevelDbSet
             .First(x => x.CardProfile == cardProfile);
 
-        var winLossRecord = _context.WinLossRecordDbSet
+        var winLossRecord = context.WinLossRecordDbSet
             .First(x => x.CardProfile == cardProfile);
 
-        var playerProfile = _context.PlayerProfileDbSet
+        var playerProfile = context.PlayerProfileDbSet
             .First(x => x.CardProfile == cardProfile);
 
-        var titleSetting = _context.UserTitleSettingDbSet
+        var titleSetting = context.UserTitleSettingDbSet
             .Include(x => x.UserDefaultTitle)
             .First(x => x.CardProfile == cardProfile);
 
@@ -81,12 +72,12 @@ public class LoadMeetingCardCommandHandler : IRequestHandler<LoadMeetingCardComm
             }
         };
         
-        var playerLeaderTeamAppendStrategy = new PlayerLeaderTeamAppendStrategy(_context);
-        var playerPartnerTeamAppendStrategy = new PlayerPartnerTeamAppendStrategy(_context);
+        var playerLeaderTeamAppendStrategy = new PlayerLeaderTeamAppendStrategy(context);
+        var playerPartnerTeamAppendStrategy = new PlayerPartnerTeamAppendStrategy(context);
         
         playerLeaderTeamAppendStrategy.Append(cardProfile, response.load_meeting_card.LoadPlayer.TagTeams);
         playerPartnerTeamAppendStrategy.Append(cardProfile, response.load_meeting_card.LoadPlayer.TagTeams);
         
-        return Task.FromResult(response);
+        return ValueTask.FromResult(response);
     }
 }

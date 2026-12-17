@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using nue.protocol.exvs;
 using ServerOver.Caches;
 using ServerOver.Commands.SaveBattle;
@@ -13,7 +13,7 @@ public record SaveStageResultCommand(Request Request, string BaseAddress) : IReq
 public class SaveStageResultCommandHandler(ServerDbContext context, IVsrbStageDataCache vsrbStageDataCache) 
     : IRequestHandler<SaveStageResultCommand, Response>
 {
-    public async Task<Response> Handle(SaveStageResultCommand command, CancellationToken cancellationToken)
+    public async ValueTask<Response> Handle(SaveStageResultCommand command, CancellationToken cancellationToken)
     {
         if (!string.IsNullOrEmpty(command.BaseAddress))
         {
@@ -30,9 +30,7 @@ public class SaveStageResultCommandHandler(ServerDbContext context, IVsrbStageDa
         }
     }
 
-    // to cache step 1
-    // to cache step 2 '/gamedata/vsrb/w'
-    private async Task<Response> Handle1(SaveStageResultCommand command)
+    private async ValueTask<Response> Handle1(SaveStageResultCommand command)
     {
         var request = command.Request;
         var stageResult = request.save_stage_result;
@@ -68,10 +66,8 @@ public class SaveStageResultCommandHandler(ServerDbContext context, IVsrbStageDa
 
         var battleResultContext = stageResult.PlayResult.ToBattleResultContext();
         List<ISaveBattleDataCommand> cmds = [
-            // 记录stage分数
             new SaveIbVsRouteBattleStageHighScoreCommand(context),
 
-            // try save uidata
             new SaveIbVsRouteBattleStageUiDataCommand(context, vsrbStageDataCache), 
         ];
         foreach (var cmd in cmds)
@@ -80,7 +76,7 @@ public class SaveStageResultCommandHandler(ServerDbContext context, IVsrbStageDa
         }
         await context.SaveChangesAsync();
 
-        // 其实此时, 游戏中用户还未决定是连战还是中断..
+
 
         string? url = null;
         if (stageResult.PlayResult.CompletedResult != null)

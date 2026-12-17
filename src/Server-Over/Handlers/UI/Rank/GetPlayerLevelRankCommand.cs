@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using ServerOver.Constants;
 using ServerOver.Mapper.Rank;
 using ServerOver.Persistence;
@@ -9,19 +9,12 @@ namespace ServerOver.Handlers.UI.Rank;
 
 public record GetPlayerLevelRankCommand : IRequest<PlayerLevelRankData>;
 
-public class GetPlayerLevelRankCommandHandler
+public class GetPlayerLevelRankCommandHandler(ServerDbContext context)
     : IRequestHandler<GetPlayerLevelRankCommand, PlayerLevelRankData>
 {
-    private readonly ServerDbContext _context;
-
-    public GetPlayerLevelRankCommandHandler(ServerDbContext context)
+    public ValueTask<PlayerLevelRankData> Handle(GetPlayerLevelRankCommand request, CancellationToken cancellationToken)
     {
-        _context = context;
-    }
-    
-    public Task<PlayerLevelRankData> Handle(GetPlayerLevelRankCommand request, CancellationToken cancellationToken)
-    {
-        var playerLevelRankDtos = _context.PlayerLevelRankViews
+        var playerLevelRankDtos = context.PlayerLevelRankViews
             .Where(view => view.Rank <= 100)
             .OrderBy(view => view.Rank)
             .Select(view => view.ToPlayerLevelRankDto())
@@ -35,7 +28,7 @@ public class GetPlayerLevelRankCommandHandler
             RoundExExp = PlayerLevelExp.RoundExExp
         };
         
-        return Task.FromResult(new PlayerLevelRankData
+        return ValueTask.FromResult(new PlayerLevelRankData
         {
             PlayerLevelRanks = playerLevelRankDtos,
             ExpRequirement = expRequirement

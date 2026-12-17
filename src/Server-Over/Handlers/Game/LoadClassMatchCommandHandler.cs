@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using nue.protocol.exvs;
 using ServerOver.Commands.ClassMatch;
 using ServerOver.Commands.ClassMatch.SoloThreshold;
@@ -9,7 +9,7 @@ namespace ServerOver.Handlers.Game;
 
 public partial class LoadClassMatchCommand2Handler : IRequestHandler<LoadClassMatchCommand, Response>
 {    
-    public Task<Response> HandleOb(LoadClassMatchCommand2 command, CancellationToken cancellationToken)
+    public ValueTask<Response> HandleOb(LoadClassMatchCommand2 command, CancellationToken cancellationToken)
     {
         var request = command.Request;
 
@@ -82,7 +82,7 @@ public partial class LoadClassMatchCommand2Handler : IRequestHandler<LoadClassMa
         };
 
         
-        return Task.FromResult(response);
+        return ValueTask.FromResult(response);
     }
 
     static DateTime GetNextMonday(DateTime start)

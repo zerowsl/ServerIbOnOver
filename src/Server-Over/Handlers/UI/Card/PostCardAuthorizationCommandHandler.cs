@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using Microsoft.EntityFrameworkCore;
 using ServerOver.Persistence;
 using WebUIOver.Shared.Dto.Request;
@@ -19,7 +19,7 @@ public class PostCardAuthorizationCommandHandler : IRequestHandler<PostCardAutho
         _context = context;
     }
 
-    public async Task<BasicResponse> Handle(PostCardAuthorizationCommand request, CancellationToken cancellationToken)
+    public async ValueTask<BasicResponse> Handle(PostCardAuthorizationCommand request, CancellationToken cancellationToken)
     {
         var cardProfile = await _context.CardProfiles
             .Where(x => !x.IsNewCard)

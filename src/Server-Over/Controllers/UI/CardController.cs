@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using Microsoft.AspNetCore.Mvc;
 using ServerOver.Dtos.Request;
 using ServerOver.Handlers.UI.Card;

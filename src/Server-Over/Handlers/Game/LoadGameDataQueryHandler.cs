@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using Microsoft.Extensions.Options;
 using nue.protocol.exvs;
 using ServerOver.Commands.LoadGameData;
@@ -9,16 +9,11 @@ namespace ServerOver.Handlers.Game;
 
 public record LoadGameDataQuery(Request Request) : IRequest<Response>;
 
-public class LoadGameDataQueryHandler : IRequestHandler<LoadGameDataQuery, Response>
+public class LoadGameDataQueryHandler(IOptions<CardServerConfig> options) : IRequestHandler<LoadGameDataQuery, Response>
 {
-    private readonly CardServerConfig _config;
-    
-    public LoadGameDataQueryHandler(IOptions<CardServerConfig> options)
-    {
-        _config = options.Value;
-    }
-    
-    public Task<Response> Handle(LoadGameDataQuery query, CancellationToken cancellationToken)
+    private readonly CardServerConfig _config = options.Value;
+
+    public ValueTask<Response> Handle(LoadGameDataQuery query, CancellationToken cancellationToken)
     {
         var request = query.Request;
         
@@ -57,7 +52,7 @@ public class LoadGameDataQueryHandler : IRequestHandler<LoadGameDataQuery, Respo
             load_game_data = loadGameData
         };
         
-        return Task.FromResult(response);
+        return ValueTask.FromResult(response);
     }
 }
 
@@ -68,7 +63,7 @@ public class LoadGameDataQuery2Handler(IMediator mediator, IOptions<CardServerCo
 {
 	private readonly CardServerConfig _config = options.Value;
 
-    public async Task<Response2> Handle(LoadGameDataQuery2 request, CancellationToken cancellationToken)
+    public async ValueTask<Response2> Handle(LoadGameDataQuery2 request, CancellationToken cancellationToken)
     {
         var r = await mediator.Send(new LoadGameDataQuery(request.Request), cancellationToken);
         var r2 = r.ToResponse2();

@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using Microsoft.AspNetCore.Mvc;
 using ServerOver.Handlers.UI.Team;
 using WebUIOver.Shared.Dto.Request;

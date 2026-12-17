@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using Microsoft.EntityFrameworkCore;
 using ServerOver.Persistence;
 using WebUIOver.Shared.Dto.Request.Sticker;
@@ -17,7 +17,7 @@ public class UpdateDefaultStickerCommandHandler : IRequestHandler<UpdateDefaultS
         _context = context;
     }
 
-    public Task<BasicResponse> Handle(UpdateDefaultStickerCommand request, CancellationToken cancellationToken)
+    public ValueTask<BasicResponse> Handle(UpdateDefaultStickerCommand request, CancellationToken cancellationToken)
     {
         var upsertRequest = request.Request;
         
@@ -32,7 +32,7 @@ public class UpdateDefaultStickerCommandHandler : IRequestHandler<UpdateDefaultS
 
         if (cardProfile == null)
         {
-            return Task.FromResult(response);
+            return ValueTask.FromResult(response);
         }
 
         var defaultStickerProfile = _context.DefaultStickerProfileDbSet
@@ -55,6 +55,6 @@ public class UpdateDefaultStickerCommandHandler : IRequestHandler<UpdateDefaultS
 
         response.Success = true;
 
-        return Task.FromResult(response);
+        return ValueTask.FromResult(response);
     }
 }

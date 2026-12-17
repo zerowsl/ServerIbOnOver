@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using nue.protocol.exvs;
 using ServerOver.Caches;
 
@@ -9,7 +9,7 @@ public record RegisterPcbAckCommand(Request Request) : IRequest<Response>;
 public class RegisterPcbAckCommandHandler(ICardIdPcbSerialCache cardIdPcbSerialCache)
 	: IRequestHandler<RegisterPcbAckCommand, Response>
 {
-    public async Task<Response> Handle(RegisterPcbAckCommand request, CancellationToken cancellationToken)
+    public async ValueTask<Response> Handle(RegisterPcbAckCommand request, CancellationToken cancellationToken)
     {
         await cardIdPcbSerialCache.TryAddOrUpdateByGameRequest(request.Request);
 

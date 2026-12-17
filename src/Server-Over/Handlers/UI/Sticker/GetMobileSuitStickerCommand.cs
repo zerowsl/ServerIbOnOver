@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using ServerOver.Mapper.Card.Sticker;
 using ServerOver.Persistence;
 using WebUIOver.Shared.Dto.Common;
@@ -16,7 +16,7 @@ public class GetMobileSuitStickerCommandHandler : IRequestHandler<GetMobileSuitS
         _context = context;
     }
 
-    public Task<List<StickerDto>> Handle(GetMobileSuitStickerCommand request, CancellationToken cancellationToken)
+    public ValueTask<List<StickerDto>> Handle(GetMobileSuitStickerCommand request, CancellationToken cancellationToken)
     {
         var cardProfile = _context.CardProfiles
             .FirstOrDefault(x => x.AccessCode == request.AccessCode && x.ChipId == request.ChipId);
@@ -32,6 +32,6 @@ public class GetMobileSuitStickerCommandHandler : IRequestHandler<GetMobileSuitS
             .Select(sticker => sticker.ToMobileSuitStickerDto())
             .ToList();
         
-        return Task.FromResult(mobileSuitStickers);
+        return ValueTask.FromResult(mobileSuitStickers);
     }
 }

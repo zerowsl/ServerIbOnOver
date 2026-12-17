@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using ServerOver.Persistence;
 using WebUIOver.Shared.Dto.Enum;
 using WebUIOver.Shared.Dto.Message;
@@ -17,7 +17,7 @@ public class GetCustomMessageGroupSettingCommandHandler : IRequestHandler<GetCus
         _context = context;
     }
     
-    public Task<CustomMessageGroupSetting> Handle(GetCustomMessageGroupSettingCommand request, CancellationToken cancellationToken)
+    public ValueTask<CustomMessageGroupSetting> Handle(GetCustomMessageGroupSettingCommand request, CancellationToken cancellationToken)
     {
         var cardProfile = _context.CardProfiles
             .FirstOrDefault(x => x.AccessCode == request.AccessCode && x.ChipId == request.ChipId);
@@ -72,7 +72,7 @@ public class GetCustomMessageGroupSettingCommandHandler : IRequestHandler<GetCus
                 Command.ResultLeft, Command.ResultRight)
         };
         
-        return Task.FromResult(customMessageGroupSetting);
+        return ValueTask.FromResult(customMessageGroupSetting);
     }
     
     CustomMessageGroup CreateCustomMessageGroup(Models.Cards.Message.Message message, 

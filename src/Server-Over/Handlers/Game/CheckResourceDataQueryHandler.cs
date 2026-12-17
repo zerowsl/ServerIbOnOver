@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using nue.protocol.exvs;
 
 namespace ServerOver.Handlers.Game;
@@ -7,14 +7,14 @@ public record CheckResourceDataQuery(Request Request) : IRequest<Response>;
 
 public class CheckResourceDataQueryHandler : IRequestHandler<CheckResourceDataQuery, Response>
 {
-    public Task<Response> Handle(CheckResourceDataQuery request, CancellationToken cancellationToken)
+    public ValueTask<Response> Handle(CheckResourceDataQuery request, CancellationToken cancellationToken)
     {
-        return Task.FromResult(new Response
+        return ValueTask.FromResult(new Response
         {
             Type = request.Request.Type,
             RequestId = request.Request.RequestId,
             Error = Error.Success,
-            check_resource_data = new Response.CheckResourceData()
+            check_resource_data = new()
         });
     }
 }

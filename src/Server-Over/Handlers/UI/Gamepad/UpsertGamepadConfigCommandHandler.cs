@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using Microsoft.EntityFrameworkCore;
 using ServerOver.Persistence;
 using WebUIOver.Shared.Dto.Request;
@@ -18,7 +18,7 @@ public class UpsertGamepadConfigCommandHandler : IRequestHandler<UpsertGamepadCo
         _context = context;
     }
     
-    public Task<BasicResponse> Handle(UpsertGamepadConfigCommand request, CancellationToken cancellationToken)
+    public ValueTask<BasicResponse> Handle(UpsertGamepadConfigCommand request, CancellationToken cancellationToken)
     {
         var updateRequest = request.Request;
         
@@ -48,7 +48,7 @@ public class UpsertGamepadConfigCommandHandler : IRequestHandler<UpsertGamepadCo
 
         _context.SaveChanges();
 
-        return Task.FromResult(new BasicResponse
+        return ValueTask.FromResult(new BasicResponse
         {
             Success = true
         });

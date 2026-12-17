@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using ServerOver.Mapper.Card.Titles;
@@ -25,7 +25,7 @@ public class GetBasicDisplayProfileCommandHandler : IRequestHandler<GetBasicDisp
         _config = options.Value;
     }
     
-    public Task<BasicDisplayProfile> Handle(GetBasicDisplayProfileCommand request, CancellationToken cancellationToken)
+    public ValueTask<BasicDisplayProfile> Handle(GetBasicDisplayProfileCommand request, CancellationToken cancellationToken)
     {
         var cardProfile = _context.CardProfiles
             .FirstOrDefault(x => x.AccessCode == request.AccessCode && x.ChipId == request.ChipId);
@@ -78,6 +78,6 @@ public class GetBasicDisplayProfileCommandHandler : IRequestHandler<GetBasicDisp
             Gp = cardProfile.Gp
         };
 
-        return Task.FromResult(basicDisplayProfile);
+        return ValueTask.FromResult(basicDisplayProfile);
     }
 }

@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using ServerOver.Constants;
 using ServerOver.Persistence;
 using WebUIOver.Shared.Dto.Player;
@@ -18,7 +18,7 @@ public class GetPlayerLevelCommandHandler : IRequestHandler<GetPlayerLevelComman
         _context = context;
     }
 
-    public Task<PlayerLevelProfile> Handle(GetPlayerLevelCommand request, CancellationToken cancellationToken)
+    public ValueTask<PlayerLevelProfile> Handle(GetPlayerLevelCommand request, CancellationToken cancellationToken)
     {
         var cardProfile = _context.CardProfiles
             .FirstOrDefault(x => x.AccessCode == request.AccessCode && x.ChipId == request.ChipId);
@@ -46,6 +46,6 @@ public class GetPlayerLevelCommandHandler : IRequestHandler<GetPlayerLevelComman
             }
         };
 
-        return Task.FromResult(playerLevelProfile);
+        return ValueTask.FromResult(playerLevelProfile);
     }
 }

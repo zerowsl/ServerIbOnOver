@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using ServerOver.Utils;
 
 namespace ServerOver.Handlers.Game;
@@ -7,7 +7,7 @@ public record LoadVsRouteBattleDataByUrlQuery(uint CardId) : IRequest<byte[]>;
 
 public class LoadVsRouteBattleDataByUrlQueryHandler : IRequestHandler<LoadVsRouteBattleDataByUrlQuery, byte[]>
 {
-    public async Task<byte[]> Handle(LoadVsRouteBattleDataByUrlQuery request, CancellationToken cancellationToken)
+    public async ValueTask<byte[]> Handle(LoadVsRouteBattleDataByUrlQuery request, CancellationToken cancellationToken)
     {
         // Data 其实就是 '{游戏根目录}\29\route_battle\save_data.bin' 去掉头和尾
         //

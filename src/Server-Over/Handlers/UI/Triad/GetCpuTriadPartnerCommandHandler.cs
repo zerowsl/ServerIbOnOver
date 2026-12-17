@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using Microsoft.EntityFrameworkCore;
 using ServerOver.Mapper.Card.Triad;
 using ServerOver.Persistence;
@@ -18,7 +18,7 @@ public class GetCpuTriadPartnerCommandHandler : IRequestHandler<GetCpuTriadPartn
         _context = context;
     }
 
-    public Task<CpuTriadPartner> Handle(GetCpuTriadPartnerCommand request, CancellationToken cancellationToken)
+    public ValueTask<CpuTriadPartner> Handle(GetCpuTriadPartnerCommand request, CancellationToken cancellationToken)
     {
         var cardProfile = _context.CardProfiles
             .Include(x => x.TriadPartner)
@@ -29,6 +29,6 @@ public class GetCpuTriadPartnerCommandHandler : IRequestHandler<GetCpuTriadPartn
             throw new InvalidCardDataException("Card Profile is invalid");
         }
         
-        return Task.FromResult(cardProfile.TriadPartner.ToCpuTriadPartner());
+        return ValueTask.FromResult(cardProfile.TriadPartner.ToCpuTriadPartner());
     }
 }

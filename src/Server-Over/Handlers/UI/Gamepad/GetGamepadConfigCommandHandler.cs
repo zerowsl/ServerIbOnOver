@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using Microsoft.EntityFrameworkCore;
 using ServerOver.Mapper.Card.Setting;
 using ServerOver.Persistence;
@@ -18,7 +18,7 @@ public class GetGamepadConfigCommandHandler : IRequestHandler<GetGamepadConfigCo
         _context = context;
     }
     
-    public Task<GamepadConfig> Handle(GetGamepadConfigCommand request, CancellationToken cancellationToken)
+    public ValueTask<GamepadConfig> Handle(GetGamepadConfigCommand request, CancellationToken cancellationToken)
     {
         var cardProfile = _context.CardProfiles
             .Include(x => x.GamepadSetting)
@@ -34,6 +34,6 @@ public class GetGamepadConfigCommandHandler : IRequestHandler<GetGamepadConfigCo
         r.GamePadStyle = cardProfile.PlayerProfile.GamePadStyle;
         r.CommandDispConfig = cardProfile.PlayerProfile.CommandDispConfig;
 
-        return Task.FromResult(r);
+        return ValueTask.FromResult(r);
     }
 }

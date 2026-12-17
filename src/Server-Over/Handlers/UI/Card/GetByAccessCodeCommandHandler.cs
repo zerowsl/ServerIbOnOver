@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using ServerOver.Persistence;
 using WebUIOver.Shared.Dto.Response;
 
@@ -17,7 +17,7 @@ public class GetByAccessCodeCommandHandler : IRequestHandler<GetByAccessCodeComm
         _context = context;
     }
 
-    public Task<BareboneCardProfile> Handle(GetByAccessCodeCommand request, CancellationToken cancellationToken)
+    public ValueTask<BareboneCardProfile> Handle(GetByAccessCodeCommand request, CancellationToken cancellationToken)
     {
         var cardProfile = _context.CardProfiles
             .FirstOrDefault(x => !x.IsNewCard && x.AccessCode == request.AccessCode);
@@ -31,7 +31,7 @@ public class GetByAccessCodeCommandHandler : IRequestHandler<GetByAccessCodeComm
                 UserName = ""
             };
             
-            return Task.FromResult(stubCardProfile);
+            return ValueTask.FromResult(stubCardProfile);
         }
         
         var bareboneCardProfile = new BareboneCardProfile
@@ -41,6 +41,6 @@ public class GetByAccessCodeCommandHandler : IRequestHandler<GetByAccessCodeComm
             UserName = cardProfile.UserName
         };
         
-        return Task.FromResult(bareboneCardProfile);
+        return ValueTask.FromResult(bareboneCardProfile);
     }
 }

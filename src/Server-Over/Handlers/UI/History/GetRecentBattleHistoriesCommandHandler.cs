@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using ServerOver.Mapper.Card.History;
 using ServerOver.Models.Cards;
 using ServerOver.Models.Cards.Battle.History;
@@ -15,7 +15,7 @@ public class GetRecentBattleHistoriesCommandHandler(ServerDbContext context)
 {
     private readonly ServerDbContext _context = context;
 
-    public Task<List<BattleHistorySummary>> Handle(GetRecentBattleHistoriesCommand request, CancellationToken cancellationToken)
+    public ValueTask<List<BattleHistorySummary>> Handle(GetRecentBattleHistoriesCommand request, CancellationToken cancellationToken)
     {
         var cardProfile = _context.CardProfiles
             .FirstOrDefault(x => x.AccessCode == request.AccessCode && x.ChipId == request.ChipId);
@@ -70,7 +70,7 @@ public class GetRecentBattleHistoriesCommandHandler(ServerDbContext context)
             })
             .ToList();
         
-        return Task.FromResult(battleHistorySummaries);
+        return ValueTask.FromResult(battleHistorySummaries);
     }
 
     private BattleHistoryPlayer CreateSelfPlayer(BattleHistory battleHistory, CardProfile cardProfile)

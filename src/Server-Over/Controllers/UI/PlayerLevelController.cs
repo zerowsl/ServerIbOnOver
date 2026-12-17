@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using Microsoft.AspNetCore.Mvc;
 using ServerOver.Handlers.UI.Player;
 using WebUIOver.Shared.Dto.Player;

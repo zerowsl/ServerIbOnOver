@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using Microsoft.EntityFrameworkCore;
 using ServerOver.Mapper.Card.Team;
 using ServerOver.Persistence;
@@ -18,7 +18,7 @@ public class GetCustomizeTeamCommandHandler : IRequestHandler<GetCustomizeTeamCo
         _context = context;
     }
 
-    public Task<TeamResponse> Handle(GetCustomizeTeamCommand request, CancellationToken cancellationToken)
+    public ValueTask<TeamResponse> Handle(GetCustomizeTeamCommand request, CancellationToken cancellationToken)
     {
         var cardProfile = _context.CardProfiles
             .Include(x => x.TagTeamDatas)
@@ -88,7 +88,7 @@ public class GetCustomizeTeamCommandHandler : IRequestHandler<GetCustomizeTeamCo
             finalTeamList.Add(teamDto);
         });
         
-        return Task.FromResult(new TeamResponse()
+        return ValueTask.FromResult(new TeamResponse()
         {
             DistinctTeamFormationToken = cardProfile.DistinctTeamFormationToken,
             Teams = finalTeamList

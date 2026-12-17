@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using ServerOver.Mapper.Usage;
 using ServerOver.Persistence;
 using WebUIOver.Shared.Dto.Enum;
@@ -17,7 +17,7 @@ public class GetBurstUsagesCommandHandler: IRequestHandler<GetBurstUsagesCommand
         _context = context;
     }
 
-    public Task<List<BurstUsageDto>> Handle(GetBurstUsagesCommand request, CancellationToken cancellationToken)
+    public ValueTask<List<BurstUsageDto>> Handle(GetBurstUsagesCommand request, CancellationToken cancellationToken)
     {
         var burstUsages = _context.BurstUsageViews
             .Select(x => x.ToBurstUsageDto())
@@ -42,6 +42,6 @@ public class GetBurstUsagesCommandHandler: IRequestHandler<GetBurstUsagesCommand
 
         burstUsages.Sort((x, y) => x.BurstType.CompareTo(y.BurstType));
         
-        return Task.FromResult(burstUsages);
+        return ValueTask.FromResult(burstUsages);
     }
 }

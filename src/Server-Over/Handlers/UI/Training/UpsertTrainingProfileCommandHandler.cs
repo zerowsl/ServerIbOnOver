@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using ServerOver.Persistence;
 using WebUIOver.Shared.Dto.Response;
 using WebUIOver.Shared.Dto.Training;
@@ -10,7 +10,7 @@ public record UpsertTrainingProfileCommand(UpdateTrainingProfileRequest Request)
 
 public class UpsertGamepadConfigCommandHandler(ServerDbContext context) : IRequestHandler<UpsertTrainingProfileCommand, BasicResponse>
 {
-    public Task<BasicResponse> Handle(UpsertTrainingProfileCommand request, CancellationToken cancellationToken)
+    public ValueTask<BasicResponse> Handle(UpsertTrainingProfileCommand request, CancellationToken cancellationToken)
     {
         var updateRequest = request.Request;
 
@@ -43,16 +43,16 @@ public class UpsertGamepadConfigCommandHandler(ServerDbContext context) : IReque
 
         context.SaveChanges();
 
-        return Task.FromResult(new BasicResponse
+        return ValueTask.FromResult(new BasicResponse
         {
             Success = true
         });
     }
 
-    //public Task<BasicResponse> Handle(UpsertTrainingProfileCommand request, CancellationToken cancellationToken)
+    //public ValueTask<BasicResponse> Handle(UpsertTrainingProfileCommand request, CancellationToken cancellationToken)
     //{
     //    var updateRequest = request.Request;
-        
+
     //    var cardProfile = context.CardProfiles
     //        .Include(x => x.TrainingProfile)
     //        .FirstOrDefault(x => x.AccessCode == updateRequest.AccessCode && x.ChipId == updateRequest.ChipId);
@@ -77,7 +77,7 @@ public class UpsertGamepadConfigCommandHandler(ServerDbContext context) : IReque
 
     //    context.SaveChanges();
 
-    //    return Task.FromResult(new BasicResponse
+    //    return ValueTask.FromResult(new BasicResponse
     //    {
     //        Success = true
     //    });

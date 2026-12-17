@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using ServerOver.Persistence;
 using WebUIOVer.Shared.Dto.Response;
 using WebUIOver.Shared.Exception;
@@ -16,7 +16,7 @@ public class GetNaviProfileCommandHandler : IRequestHandler<GetNaviProfileComman
         _context = context;
     }
 
-    public Task<NaviProfile> Handle(GetNaviProfileCommand request, CancellationToken cancellationToken)
+    public ValueTask<NaviProfile> Handle(GetNaviProfileCommand request, CancellationToken cancellationToken)
     {
         var cardProfile = _context.CardProfiles
             .FirstOrDefault(x => x.AccessCode == request.AccessCode && x.ChipId == request.ChipId);
@@ -58,6 +58,6 @@ public class GetNaviProfileCommandHandler : IRequestHandler<GetNaviProfileComman
             BattleNavNotifyFlag = naviSetting.BattleNavNotifyFlag
         };
 
-        return Task.FromResult(naviProfile);
+        return ValueTask.FromResult(naviProfile);
     }
 }

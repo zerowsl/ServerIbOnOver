@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using nue.protocol.exvs;
 using ServerOver.Commands.SaveBattle;
 using ServerOver.Commands.SaveBattle.Common;
@@ -11,7 +11,7 @@ public record SavePracticeResultCommand(Request Request) : IRequest<Response>;
 
 public class SavePracticeResultCommandHandler(ServerDbContext context) : IRequestHandler<SavePracticeResultCommand, Response>
 {
-    public Task<Response> Handle(SavePracticeResultCommand request, CancellationToken cancellationToken)
+    public ValueTask<Response> Handle(SavePracticeResultCommand request, CancellationToken cancellationToken)
     {
         var response = new Response
         {
@@ -28,7 +28,7 @@ public class SavePracticeResultCommandHandler(ServerDbContext context) : IReques
         var cardProfile = context.CardProfiles.FirstOrDefault(x => x.SessionId == sessionId && x.Id == cardId);
         if (cardProfile == null)
         {
-            return Task.FromResult(response);
+            return ValueTask.FromResult(response);
         }
 
         var battleResultContext = new BattleResultContext();
@@ -41,6 +41,6 @@ public class SavePracticeResultCommandHandler(ServerDbContext context) : IReques
 
         context.SaveChanges();
 
-        return Task.FromResult(response);
+        return ValueTask.FromResult(response);
     }
 }

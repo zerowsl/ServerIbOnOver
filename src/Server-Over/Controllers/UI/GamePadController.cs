@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using Microsoft.AspNetCore.Mvc;
 using ServerOver.Handlers.UI.Gamepad;
 using WebUIOver.Shared.Dto.Common;

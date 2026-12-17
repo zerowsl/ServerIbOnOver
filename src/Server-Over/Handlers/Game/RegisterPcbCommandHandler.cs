@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using Microsoft.Extensions.Options;
 using nue.protocol.exvs;
 using ProtoBuf;
@@ -17,7 +17,7 @@ public class RegisterPcbCommandHandler(IOptions<CardServerConfig> _options, Serv
 {
     private readonly CardServerConfig _config = _options.Value;
     
-    public async Task<Response> Handle(RegisterPcbCommand command, CancellationToken cancellationToken)
+    public async ValueTask<Response> Handle(RegisterPcbCommand command, CancellationToken cancellationToken)
     {
         if (_config.CustomConfigs.RemoteCardServerConfigs?.Enable == true)
         {

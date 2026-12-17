@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using ServerOver.Mapper.Card.Training;
 using ServerOver.Persistence;
 using WebUIOver.Shared.Dto.Training;
@@ -10,7 +10,7 @@ public record GetTrainingProfileCommand(string AccessCode, string ChipId) : IReq
 
 public class GetTrainingProfileCommandHandler(ServerDbContext context) : IRequestHandler<GetTrainingProfileCommand, TrainingProfile>
 {
-    public Task<TrainingProfile> Handle(GetTrainingProfileCommand request, CancellationToken cancellationToken)
+    public ValueTask<TrainingProfile> Handle(GetTrainingProfileCommand request, CancellationToken cancellationToken)
     {
         var cardProfile = context.CardProfiles
             .FirstOrDefault(x => x.AccessCode == request.AccessCode && x.ChipId == request.ChipId);
@@ -30,6 +30,6 @@ public class GetTrainingProfileCommandHandler(ServerDbContext context) : IReques
         };
 
         var r = trainingProfile.ToTrainingProfile();
-        return Task.FromResult(r);
+        return ValueTask.FromResult(r);
     }
 }

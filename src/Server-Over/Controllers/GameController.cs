@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.WebUtilities;
 using nue.protocol.exvs;
@@ -25,7 +25,7 @@ public class GameController(IMediator mediator)
         
         Logger.LogInformation("Request is {Request}", request.Stringify());
 
-        object response = request.Type switch
+        object? response = request.Type switch
         {
             MethodType.MthdRegisterPcb => await mediator.Send(new RegisterPcbCommand(request, baseAddress)),
             MethodType.MthdRegisterPcbAck => await mediator.Send(new RegisterPcbAckCommand(request)),

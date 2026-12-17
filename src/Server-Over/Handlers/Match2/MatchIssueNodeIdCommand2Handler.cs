@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using Microsoft.Extensions.Options;
 using nue.protocol.mms;
 using ServerOver.Models.Config;
@@ -14,7 +14,7 @@ public class MatchIssueNodeIdCommand2Handler(ServerDbContext _context,
 {
 	readonly CardServerConfig _config = options.Value; 
 	
-    public Task<Response> Handle(MatchIssueNodeIdCommand2 request, CancellationToken cancellationToken)
+    public ValueTask<Response> Handle(MatchIssueNodeIdCommand2 request, CancellationToken cancellationToken)
     {
         uint[] nodeList = _config.CustomConfigs.RemoteCardServerConfigs.Enable ? [1]
             : _config.CustomConfigs.LocalMatchingConfigs.Enable ? [48602, 48603, 48604, 48605, 48606, 48607, 48608, 48609]
@@ -31,6 +31,6 @@ public class MatchIssueNodeIdCommand2Handler(ServerDbContext _context,
             }
         };
 
-        return Task.FromResult(response);
+        return ValueTask.FromResult(response);
     }
 }

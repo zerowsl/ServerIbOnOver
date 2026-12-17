@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using Microsoft.EntityFrameworkCore;
 using ServerOver.Persistence;
 using WebUIOver.Shared.Dto.Request;
@@ -17,7 +17,7 @@ public class UpsertNaviProfileCommandHandler : IRequestHandler<UpsertNaviProfile
         _context = context;
     }
 
-    public Task<BasicResponse> Handle(UpsertNaviProfileCommand request, CancellationToken cancellationToken)
+    public ValueTask<BasicResponse> Handle(UpsertNaviProfileCommand request, CancellationToken cancellationToken)
     {
         var upsertRequest = request.Request;
         
@@ -32,7 +32,7 @@ public class UpsertNaviProfileCommandHandler : IRequestHandler<UpsertNaviProfile
 
         if (cardProfile == null)
         {
-            return Task.FromResult(response);
+            return ValueTask.FromResult(response);
         }
 
         var navis = cardProfile.Navis;
@@ -102,6 +102,6 @@ public class UpsertNaviProfileCommandHandler : IRequestHandler<UpsertNaviProfile
 
         response.Success = true;
 
-        return Task.FromResult(response);
+        return ValueTask.FromResult(response);
     }
 }

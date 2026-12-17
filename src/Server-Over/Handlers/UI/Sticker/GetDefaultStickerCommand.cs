@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using ServerOver.Mapper.Card.Sticker;
 using ServerOver.Persistence;
 using WebUIOver.Shared.Dto.Common;
@@ -16,7 +16,7 @@ public class GetDefaultStickerCommandHandler : IRequestHandler<GetDefaultSticker
         _context = context;
     }
 
-    public Task<StickerDto> Handle(GetDefaultStickerCommand request, CancellationToken cancellationToken)
+    public ValueTask<StickerDto> Handle(GetDefaultStickerCommand request, CancellationToken cancellationToken)
     {
         var cardProfile = _context.CardProfiles
             .FirstOrDefault(x => x.AccessCode == request.AccessCode && x.ChipId == request.ChipId);
@@ -29,6 +29,6 @@ public class GetDefaultStickerCommandHandler : IRequestHandler<GetDefaultSticker
         var defaultStickerProfile = _context.DefaultStickerProfileDbSet
             .First(x => x.CardProfile == cardProfile);
         
-        return Task.FromResult(defaultStickerProfile.ToPlayerStickerDto());
+        return ValueTask.FromResult(defaultStickerProfile.ToPlayerStickerDto());
     }
 }

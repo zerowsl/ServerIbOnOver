@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using Microsoft.Extensions.Options;
 using nue.protocol.exvs;
 using ServerOver.Commands.SaveBattle;
@@ -22,7 +22,7 @@ public class SaveVscResultCommandHandler(ILogger<SaveVscResultCommandHandler> _l
 {
     private readonly CardServerConfig _config = options.Value;
     
-    public Task<Response> Handle(SaveVscResultCommand request, CancellationToken cancellationToken)
+    public ValueTask<Response> Handle(SaveVscResultCommand request, CancellationToken cancellationToken)
     {
         var sessionId = request.Request.save_vsc_result.SessionId;
         var cardId = request.Request.save_vsc_result.PilotId;
@@ -32,12 +32,12 @@ public class SaveVscResultCommandHandler(ILogger<SaveVscResultCommandHandler> _l
 
         if (cardProfile == null)
         {
-            return Task.FromResult(new Response
+            return ValueTask.FromResult(new Response
             {
                 Type = request.Request.Type,
                 RequestId = request.Request.RequestId,
                 Error = Error.Success,
-                save_vsc_result = new Response.SaveVscResult()
+                save_vsc_result = new()
             });
         }
 
@@ -80,12 +80,12 @@ public class SaveVscResultCommandHandler(ILogger<SaveVscResultCommandHandler> _l
         
         _context.SaveChanges();
         
-        return Task.FromResult(new Response
+        return ValueTask.FromResult(new Response
         {
             Type = request.Request.Type,
             RequestId = request.Request.RequestId,
             Error = Error.Success,
-            save_vsc_result = new Response.SaveVscResult()
+            save_vsc_result = new()
         });
     }
     

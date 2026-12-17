@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using ServerOver.Mapper.Card.Triad;
 using ServerOver.Persistence;
 using ServerOver.Utils;
@@ -9,18 +9,11 @@ namespace ServerOver.Handlers.UI.Triad;
 
 public record GetTriadCourseResultsCommand(string AccessCode, string ChipId) : IRequest<TriadCourseOverallResult>;
 
-public class GetTriadCourseResultsCommandHandler : IRequestHandler<GetTriadCourseResultsCommand, TriadCourseOverallResult>
+public class GetTriadCourseResultsCommandHandler(ServerDbContext context) : IRequestHandler<GetTriadCourseResultsCommand, TriadCourseOverallResult>
 {
-    private readonly ServerDbContext _context;
-    
-    public GetTriadCourseResultsCommandHandler(ServerDbContext context)
+    public ValueTask<TriadCourseOverallResult> Handle(GetTriadCourseResultsCommand request, CancellationToken cancellationToken)
     {
-        _context = context;
-    }
-    
-    public Task<TriadCourseOverallResult> Handle(GetTriadCourseResultsCommand request, CancellationToken cancellationToken)
-    {
-        var cardProfile = _context.CardProfiles
+        var cardProfile = context.CardProfiles
             .FirstOrDefault(x => x.AccessCode == request.AccessCode && x.ChipId == request.ChipId);
         
         if (cardProfile is null)
@@ -28,12 +21,12 @@ public class GetTriadCourseResultsCommandHandler : IRequestHandler<GetTriadCours
             throw new InvalidCardDataException("Card Profile is invalid");
         }
 
-        var triadCourseDatas = _context.TriadCourseDataDbSet
+        var triadCourseDatas = context.TriadCourseDataDbSet
             .Where(x => x.CardProfile == cardProfile)
             .Select(cpuScenes => cpuScenes.ToTriadCourseResult())
             .ToList();
 
-        var triadMiscInfo = _context.TriadMiscInfoDbSet
+        var triadMiscInfo = context.TriadMiscInfoDbSet
             .First(x => x.CardProfile == cardProfile);
 
         var triadCourseOverallResult = new TriadCourseOverallResult
@@ -42,6 +35,6 @@ public class GetTriadCourseResultsCommandHandler : IRequestHandler<GetTriadCours
             CpuRibbons = ArrayUtil.FromString(triadMiscInfo.CpuRibbons)
         };
         
-        return Task.FromResult(triadCourseOverallResult);
+        return ValueTask.FromResult(triadCourseOverallResult);
     }
 }

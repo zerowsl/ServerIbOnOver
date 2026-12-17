@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using Microsoft.EntityFrameworkCore;
 using ServerOver.Models.Cards.MobileSuit;
 using ServerOver.Persistence;
@@ -19,7 +19,7 @@ public class UpdateAllMsCostumeRequestCommandHandler : IRequestHandler<UpdateAll
         _context = context;
     }
 
-    public Task<BasicResponse> Handle(UpdateAllMsCostumeRequestCommand request, CancellationToken cancellationToken)
+    public ValueTask<BasicResponse> Handle(UpdateAllMsCostumeRequestCommand request, CancellationToken cancellationToken)
     {
         var updateRequest = request.Request;
 
@@ -36,7 +36,7 @@ public class UpdateAllMsCostumeRequestCommandHandler : IRequestHandler<UpdateAll
         
         _context.SaveChanges();
 
-        return Task.FromResult(new BasicResponse
+        return ValueTask.FromResult(new BasicResponse
         {
             Success = true
         });

@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using Microsoft.Extensions.Options;
 using nue.protocol.exvs;
 using ServerOver.Commands.SaveBattle;
@@ -17,7 +17,7 @@ public class SaveVstResultCommandHandler(ILogger<SaveVstResultCommandHandler> lo
 {
     private readonly CardServerConfig _config = options.Value;
     
-    public Task<Response> Handle(SaveVstResultCommand request, CancellationToken cancellationToken)
+    public ValueTask<Response> Handle(SaveVstResultCommand request, CancellationToken cancellationToken)
     {
         var sessionId = request.Request.save_vst_result.SessionId;
         var cardId = request.Request.save_vst_result.PilotId;
@@ -27,21 +27,21 @@ public class SaveVstResultCommandHandler(ILogger<SaveVstResultCommandHandler> lo
 
         if (cardProfile == null)
         {
-            return Task.FromResult(CreateStandardResponse(request));
+            return ValueTask.FromResult(CreateStandardResponse(request));
         }
 
         var vstResult = request.Request.save_vst_result;
 
         //if (vstResult.TutorialFlag) // ob
         //{
-        //    return Task.FromResult(CreateStandardResponse(request));
+        //    return ValueTask.FromResult(CreateStandardResponse(request));
         //}
 
         //if (vstResult.TrainingType is not 0) // ob
         //{
-        //    return Task.FromResult(CreateStandardResponse(request));
+        //    return ValueTask.FromResult(CreateStandardResponse(request));
         //}
-        
+
         var quickStartInfo = vstResult.QuickStartInfo;
         if (quickStartInfo?.GameMode == 7u && _config.CustomConfigs?.EnableForceToSoloWhenSaveQuickStartInfoIfGameModeIs7 == true)
         {
@@ -73,7 +73,7 @@ public class SaveVstResultCommandHandler(ILogger<SaveVstResultCommandHandler> lo
         
         context.SaveChanges();
         
-        return Task.FromResult(new Response
+        return ValueTask.FromResult(new Response
         {
             Type = request.Request.Type,
             RequestId = request.Request.RequestId,

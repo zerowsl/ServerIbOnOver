@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using nue.protocol.exvs;
 using ServerOver.Caches;
 
@@ -9,7 +9,7 @@ public record SaveInsideDataCommand(Request Request) : IRequest<Response>;
 public class SaveInsideDataCommandHandler(ICardIdPcbSerialCache cardIdPcbSerialCache)
     : IRequestHandler<SaveInsideDataCommand, Response>
 {
-    public async Task<Response> Handle(SaveInsideDataCommand request, CancellationToken cancellationToken)
+    public async ValueTask<Response> Handle(SaveInsideDataCommand request, CancellationToken cancellationToken)
     {
         await cardIdPcbSerialCache.TryAddOrUpdateByGameRequest(request.Request);
 

@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using Microsoft.EntityFrameworkCore;
 using ServerOver.Models.Cards.MobileSuit;
 using ServerOver.Persistence;
@@ -18,7 +18,7 @@ public class UpsertMobileSuitStickersCommandHandler : IRequestHandler<UpsertMobi
         _context = context;
     }
 
-    public Task<BasicResponse> Handle(UpsertMobileSuitStickersCommand request, CancellationToken cancellationToken)
+    public ValueTask<BasicResponse> Handle(UpsertMobileSuitStickersCommand request, CancellationToken cancellationToken)
     {
         var upsertRequest = request.Request;
         
@@ -33,7 +33,7 @@ public class UpsertMobileSuitStickersCommandHandler : IRequestHandler<UpsertMobi
 
         if (cardProfile == null)
         {
-            return Task.FromResult(response);
+            return ValueTask.FromResult(response);
         }
         
         var stickerDtos = upsertRequest.MsStickerList;
@@ -75,6 +75,6 @@ public class UpsertMobileSuitStickersCommandHandler : IRequestHandler<UpsertMobi
 
         response.Success = true;
 
-        return Task.FromResult(response);
+        return ValueTask.FromResult(response);
     }
 }

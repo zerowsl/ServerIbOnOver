@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using Microsoft.EntityFrameworkCore;
 using ServerOver.Persistence;
 
@@ -6,20 +6,9 @@ namespace ServerOver.Handlers.Upload;
 
 public record UploadReplayCommand(string PlayerId, string ReplayTime, HttpRequest HttpRequest) : IRequest<string>;
 
-public class UploadReplayCommandHandler : IRequestHandler<UploadReplayCommand, string>
+public class UploadReplayCommandHandler(ILogger<UploadReplayCommandHandler> logger, ServerDbContext context, IConfiguration config) : IRequestHandler<UploadReplayCommand, string>
 {
-    private readonly ILogger<UploadReplayCommandHandler> _logger;
-    private readonly ServerDbContext _context;
-    private readonly IConfiguration _config;
-
-    public UploadReplayCommandHandler(ILogger<UploadReplayCommandHandler> logger, ServerDbContext context, IConfiguration config)
-    {
-        _logger = logger;
-        _context = context;
-        _config = config;
-    }
-    
-    public async Task<string> Handle(UploadReplayCommand request, CancellationToken cancellationToken)
+    public async ValueTask<string> Handle(UploadReplayCommand request, CancellationToken cancellationToken)
     {
         var fileName = "0_" + request.ReplayTime + ".json";
         
@@ -27,16 +16,16 @@ public class UploadReplayCommandHandler : IRequestHandler<UploadReplayCommand, s
         {
             if (request.ReplayTime == "0")
             {
-                return await Task.FromResult("Done");   
+                return await ValueTask.FromResult("Done");   
             }
             
-            _logger.LogInformation("Seemingly an auto upload Replay from LM, keep processing...");
+            logger.LogInformation("Seemingly an auto upload Replay from LM, keep processing...");
             await SaveUploadedReplay(request, fileName);
             
-            return await Task.FromResult("Done");
+            return await ValueTask.FromResult("Done");
         }
         
-        var cardProfile = _context.CardProfiles
+        var cardProfile = context.CardProfiles
             .Include(x => x.UploadImages)
             .FirstOrDefault(x => x.Id.ToString() == request.PlayerId);
         
@@ -49,7 +38,7 @@ public class UploadReplayCommandHandler : IRequestHandler<UploadReplayCommand, s
         
         await SaveUploadedReplay(request, fileName);
 
-        return await Task.FromResult("Done");
+        return await ValueTask.FromResult("Done");
     }
 
     private async Task SaveUploadedReplay(UploadReplayCommand request, string fileName)
@@ -63,7 +52,7 @@ public class UploadReplayCommandHandler : IRequestHandler<UploadReplayCommand, s
                          throw new InvalidOperationException("Destination Folder is invalid");
         Directory.CreateDirectory(folderPath);
 
-        await using StreamWriter outputFile = new StreamWriter(targetPath);
+        await using var outputFile = new StreamWriter(targetPath);
         outputFile.BaseStream.Write(byteArray, 0, byteArray.Length);
     }
 }

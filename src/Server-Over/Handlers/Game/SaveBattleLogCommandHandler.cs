@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using nue.protocol.exvs;
 using ServerOver.Caches;
 using ServerOver.Models.Cards.Battle.History;
@@ -12,8 +12,7 @@ public class SaveBattleLogCommandHandler(ServerDbContext _context, ICardIdPcbSer
     ILogger<SaveBattleLogCommandHandler> _logger)
     : IRequestHandler<SaveBattleLogCommand, Response>
 {
-
-    public async Task<Response> Handle(SaveBattleLogCommand request, CancellationToken cancellationToken)
+    public async ValueTask<Response> Handle(SaveBattleLogCommand request, CancellationToken cancellationToken)
     {
         await cardIdPcbSerialCache.TryAddOrUpdateByGameRequest(request.Request);
 
@@ -22,7 +21,7 @@ public class SaveBattleLogCommandHandler(ServerDbContext _context, ICardIdPcbSer
             Type = request.Request.Type,
             RequestId = request.Request.RequestId,
             Error = Error.Success,
-            save_battle_log = new Response.SaveBattleLog()
+            save_battle_log = new()
         };
 
         var saveBattleLogRequest = request.Request.save_battle_log;

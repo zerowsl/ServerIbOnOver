@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.Extensions.Options;
@@ -35,7 +35,6 @@ public class GameDataController(IMediator mediator, IVsrbStageDataCache vsrbStag
     {
         logger.LogInformation("call '/gamedata/vsrb/w' ok. content-type='{ct}'", HttpContext.Request.ContentType); // null
 
-        // to cache step 2
         if (cardId > 0)
         {
             using var readStream = new FileBufferingReadStream(HttpContext.Request.Body, 50);
@@ -55,8 +54,6 @@ public class GameDataController(IMediator mediator, IVsrbStageDataCache vsrbStag
             }
             if (item?.IsTimeRental == true)
             {
-                // 30min包时的情况下，好像游戏不会弹出中断选项，这里也提前保存下..
-                
                 await new SaveIbVsRouteBattleStageTrueDataCommand(vsrbStageDataCache).HandleSave(cardId);
             }
         }

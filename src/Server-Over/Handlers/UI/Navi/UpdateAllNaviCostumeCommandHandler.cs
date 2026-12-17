@@ -1,4 +1,4 @@
-﻿using MediatR;
+﻿using Mediator;
 using Microsoft.EntityFrameworkCore;
 using ServerOver.Persistence;
 using WebUIOver.Shared.Dto.Request;
@@ -17,7 +17,7 @@ public class UpdateAllNaviCostumeCommandHandler : IRequestHandler<UpdateAllNaviC
         _context = context;
     }
 
-    public Task<BasicResponse> Handle(UpdateAllNaviCostumeCommand request, CancellationToken cancellationToken)
+    public ValueTask<BasicResponse> Handle(UpdateAllNaviCostumeCommand request, CancellationToken cancellationToken)
     {
         var updateAllNaviCostumeRequest = request.Request;
         
@@ -38,7 +38,7 @@ public class UpdateAllNaviCostumeCommandHandler : IRequestHandler<UpdateAllNaviC
         
         _context.SaveChanges();
 
-        return Task.FromResult(new BasicResponse
+        return ValueTask.FromResult(new BasicResponse
         {
             Success = true
         });
