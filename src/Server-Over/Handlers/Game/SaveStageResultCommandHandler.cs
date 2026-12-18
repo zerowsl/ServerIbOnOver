@@ -77,7 +77,6 @@ public class SaveStageResultCommandHandler(ServerDbContext context, IVsrbStageDa
         await context.SaveChangesAsync();
 
 
-
         string? url = null;
         if (stageResult.PlayResult.CompletedResult != null)
         {
