@@ -7,6 +7,6 @@ public class CustomMessage
 {
     [JsonIgnore]
     public Command Command { get; set; } = Command.Up;
-    public string MessageText { get; set; } = String.Empty;
+    public string MessageText { get; set; } = string.Empty;
     public uint UniqueMessageId { get; set; } = 0;
 }

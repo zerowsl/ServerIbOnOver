@@ -32,13 +32,17 @@ public class CustomMessageGroupSaver : ICustomizeCardContentSaver
     {
         var customMessageGroupSetting = customizeCardContext.CustomMessageGroupSetting;
         
-        var allMessageValid = AllMessageValid(customMessageGroupSetting.StartGroup)
-                              && AllMessageValid(customMessageGroupSetting.InBattleGroup)
-                              && AllMessageValid(customMessageGroupSetting.ResultGroup)
-                              && AllMessageValid(customMessageGroupSetting.OnlineShuffleStartGroup)
-                              && AllMessageValid(customMessageGroupSetting.OnlineShuffleInBattleGroup)
-                              && AllMessageValid(customMessageGroupSetting.OnlineShuffleResultGroup);
-        
+        //var allMessageValid = AllMessageValid(customMessageGroupSetting.StartGroup)
+        //                      && AllMessageValid(customMessageGroupSetting.InBattleGroup)
+        //                      && AllMessageValid(customMessageGroupSetting.ResultGroup)
+        //                      && AllMessageValid(customMessageGroupSetting.OnlineShuffleStartGroup)
+        //                      && AllMessageValid(customMessageGroupSetting.OnlineShuffleInBattleGroup)
+        //                      && AllMessageValid(customMessageGroupSetting.OnlineShuffleResultGroup);
+        var allMessageValid = AllMessageValid(customMessageGroupSetting.AllGroup)
+                              && AllMessageValid(customMessageGroupSetting.SoloGroup)
+                              && AllMessageValid(customMessageGroupSetting.TeamGroup)
+                              && AllMessageValid(customMessageGroupSetting.InstantTeamGroup);
+
         if (!allMessageValid)
         {
             _responseSnackService.ShowBasicResponseSnack(snackbar, new BasicResponse { Success = false }, _localizer["save_hint_commconfig"]);

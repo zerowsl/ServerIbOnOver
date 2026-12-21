@@ -6,6 +6,7 @@ public enum Command : uint
     Down = 2,
     Left = 3,
     Right = 4,
+
     ResultUp = 5,
     ResultDown = 6,
     ResultLeft = 7,
@@ -13,5 +14,8 @@ public enum Command : uint
     StartUp = 9,
     StartDown = 10,
     StartLeft = 11,
-    StartRight = 12
+    StartRight = 12,
+
+    Start = 113,
+    End = 114
 }

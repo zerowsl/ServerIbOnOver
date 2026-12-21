@@ -1,11 +1,16 @@
 ﻿[
   {
     "ID": 0,
-    "Value": "None",
-    "Existence": "VS2"
+    "Value": "Disable",
+    "Existence": ""
   },
   {
     "ID": 1,
+    "Value": "Using Customize Message Text",
+    "Existence": ""
+  },
+  {
+    "ID": 10001,
     "Value": "よろしくお願いします！",
     "Existence": "VS2",
     "Clues": "ショップ"

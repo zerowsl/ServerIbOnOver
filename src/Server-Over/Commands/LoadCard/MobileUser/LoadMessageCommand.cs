@@ -6,6 +6,7 @@ using ServerOver.Persistence;
 
 namespace ServerOver.Commands.LoadCard.MobileUser;
 
+[Obsolete("ob")]
 public class LoadMessageCommand : ILoadCardMobileUserCommand
 {
     private readonly ServerDbContext _context;
@@ -24,7 +25,7 @@ public class LoadMessageCommand : ILoadCardMobileUserCommand
         mobileUserGroup.MessagePosition = (CommandMessagePostion)messageSetting.MessagePosition;
         AppendMessages(mobileUserGroup, messageSetting);
     }
-    
+
     void AppendMessages(Response.LoadCard.MobileUserGroup mobileUserGroup, MessageSetting messageSetting)
     {
         var openingMessage = _context.OpeningMessageDbSet

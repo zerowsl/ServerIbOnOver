@@ -15,7 +15,7 @@ namespace ServerOver.Migrations
         protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
-            modelBuilder.HasAnnotation("ProductVersion", "10.0.14");
+            modelBuilder.HasAnnotation("ProductVersion", "10.0.15");
 
             modelBuilder.Entity("ServerOver.Models.Boot.InvalidVisit", b =>
                 {
@@ -949,6 +949,90 @@ namespace ServerOver.Migrations
                     b.HasIndex("Id");
 
                     b.ToTable("exvs2ob_card_profile");
+                });
+
+            modelBuilder.Entity("ServerOver.Models.Cards.Message.ComandMessageData", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER")
+                        .HasColumnOrder(1);
+
+                    b.Property<DateTime>("CreateTime")
+                        .HasColumnType("TEXT");
+
+                    b.Property<uint>("DownMessageId")
+                        .HasColumnType("INTEGER")
+                        .HasColumnOrder(8);
+
+                    b.Property<string>("DownMessageText")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnOrder(9);
+
+                    b.Property<uint>("EndMessageId")
+                        .HasColumnType("INTEGER")
+                        .HasColumnOrder(14);
+
+                    b.Property<string>("EndMessageText")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnOrder(15);
+
+                    b.Property<uint>("LeftMessageId")
+                        .HasColumnType("INTEGER")
+                        .HasColumnOrder(10);
+
+                    b.Property<string>("LeftMessageText")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnOrder(11);
+
+                    b.Property<int>("MessageSettingId")
+                        .HasColumnType("INTEGER")
+                        .HasColumnOrder(2);
+
+                    b.Property<uint>("RightMessageId")
+                        .HasColumnType("INTEGER")
+                        .HasColumnOrder(12);
+
+                    b.Property<string>("RightMessageText")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnOrder(13);
+
+                    b.Property<uint>("StartMessageId")
+                        .HasColumnType("INTEGER")
+                        .HasColumnOrder(4);
+
+                    b.Property<string>("StartMessageText")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnOrder(5);
+
+                    b.Property<uint>("Type")
+                        .HasColumnType("INTEGER")
+                        .HasColumnOrder(3);
+
+                    b.Property<uint>("UpMessageId")
+                        .HasColumnType("INTEGER")
+                        .HasColumnOrder(6);
+
+                    b.Property<string>("UpMessageText")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnOrder(7);
+
+                    b.Property<DateTime>("UpdateTime")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Id");
+
+                    b.HasIndex("MessageSettingId");
+
+                    b.ToTable("djyx_ib_command_message_data");
                 });
 
             modelBuilder.Entity("ServerOver.Models.Cards.Message.OnlineShuffleOpeningMessage", b =>
@@ -2126,6 +2210,9 @@ namespace ServerOver.Migrations
                         .HasColumnType("INTEGER");
 
                     b.Property<bool>("AllowReceiveMessage")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("AutoCommandMessage")
                         .HasColumnType("INTEGER");
 
                     b.Property<int>("CardId")

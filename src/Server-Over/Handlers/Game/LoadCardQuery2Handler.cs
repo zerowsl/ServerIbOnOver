@@ -95,7 +95,7 @@ public class LoadCardQuery2Handler(ILogger<LoadCardQuery2Handler> _logger, Serve
             new RadarSettingCommand(_context),
             new LoadGamepadCommand(_context),
             new LoadTitleCommand(_context),
-            new LoadMessageCommand(_context),
+            //new LoadMessageCommand(_context), // ob
             new OnlinePairCommand(_context),
             new DefaultStickerCommand(_context, pilotTrackerProcessor),
             new MobileSuitStickerCommand(_context, pilotTrackerProcessor, msTrackerProcessor),
@@ -139,6 +139,7 @@ public class LoadCardQuery2Handler(ILogger<LoadCardQuery2Handler> _logger, Serve
             new LoadIbHighScoreInfosCommand(_context),
 
             // mobile_user_group
+            new LoadComandMessageDataCommand(_context),
             new LoadIbVsRouteBattleDataCommand(baseAddress, _context),
             new LoadQuickStartInfoCommand(_context),
             new LoadOnCompeUserInfoCommand(_context, _configs.CustomConfigs)

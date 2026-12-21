@@ -497,6 +497,12 @@
   <data name="communicationmessage_verbalmessageup" xml:space="preserve">
     <value>↑ メッセージ</value>
   </data>
+  <data name="communicationmessage_verbalmessage_start" xml:space="preserve">
+    <value>custom message (start)</value>
+  </data>
+  <data name="communicationmessage_verbalmessage_end" xml:space="preserve">
+    <value>custom message (end)</value>
+  </data>
   <data name="communicationmessage_stampiddown" xml:space="preserve">
     <value>Down Stamp ID</value>
   </data>
@@ -508,6 +514,12 @@
   </data>
   <data name="communicationmessage_stampidup" xml:space="preserve">
     <value>Up Stamp ID</value>
+  </data>
+  <data name="communicationmessage_stampid_start" xml:space="preserve">
+    <value>Start Stamp ID</value>
+  </data>
+  <data name="communicationmessage_stampid_end" xml:space="preserve">
+    <value>End Stamp ID</value>
   </data>
   <data name="dialogtitle_changestamp" xml:space="preserve">
     <value>スタンプ変更</value>

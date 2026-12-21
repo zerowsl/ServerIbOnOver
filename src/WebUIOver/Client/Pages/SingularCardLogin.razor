@@ -1,10 +1,13 @@
 ﻿@page "/SingularCardLogin"
 @using Throw
+@using WebUIOver.Client.Services.Common
 @using WebUIOver.Shared.Dto.Request
 @using WebUIOver.Shared.Dto.Response
+
 @inject NavigationManager NavManager
 @inject HttpClient Http
 @inject ISnackbar Snackbar
+@inject ICommonDataService CommonDataService
 
 <PageTitle>Cards</PageTitle>
 
@@ -31,6 +34,17 @@
         <MudText>@localizer["access_code_or"]</MudText>
         <MudText>@localizer["access_code_source_2"]</MudText>
     </MudItem>
+    @if (CommonDataService.GetConfigs().ShowNewCardTip)
+    {
+        <MudItem xs="24" sm="12" Class="my-auto">
+            <pre style="color:red;font-size: 12pt;">*新手提示：
+  "新人第一次游玩"或者"完全新卡" 的朋友们，注意了,
+  在启动器随便填好了你的卡号和密码后，不要急着到刷卡网页登录，会登录失败的。
+  因为你还没创卡成功。你需要用启动器启动游戏，此时第一次创卡会弹出一个框里面有文字显示为新规無料。
+  一路选择左边进入教学模式，你可以完整过一遍教学，或者见到操作机体时按test键后，才是创卡成功，
+  之后才能在刷卡页面登录。</pre>
+        </MudItem>
+    }
 </MudGrid>
 
 @code{

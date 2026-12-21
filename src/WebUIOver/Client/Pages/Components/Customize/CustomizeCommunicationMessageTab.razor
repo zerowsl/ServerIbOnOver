@@ -1,7 +1,9 @@
 ﻿@inherits BasicCustomizeComponent
-@using WebUIOver.Shared.Dto.Enum
+@using WebUIOver.Client.Services.Common
 @using WebUIOver.Client.Services.CustomMessage
+@using WebUIOver.Shared.Dto.Enum
 
+@inject ICommonDataService CommonDataService
 @inject ICustomMessageTemplateService CustomMessageTemplateService
 
 <MudGrid xs="12">
@@ -48,42 +50,75 @@
                             <MudItem xs="12">
                                 <MudExpansionPanels>
                                     <MudForm @ref="_messageForm">
-                                        <MudExpansionPanel Text="@localizer["communicationmessage_prebattle"]">
-                                            <WebUIOver.Client.Pages.Components.Customize.Inner.CommunicationMessageGroup 
+                                        @if (CommonDataService.GetConfigs().EditCommandMesaageData is uint c && c == 1)
+                                        {
+                                            <MudExpansionPanel Text="Custom Communication Messages">
+                                                <WebUIOver.Client.Pages.Components.Customize.Inner.CommunicationMessageGroup2 
+                                                CustomMessageGroup="@CustomizeCardContext.CustomMessageGroupSetting.AllGroup" 
+                                                EnableImagePreview="@EnableImagePreview" 
+                                                Templates="@CustomMessageTemplateService.GetMessageTemplates().OpenTemplates"/>
+                                            </MudExpansionPanel>
+                                        }
+                                        else if (c == 3)
+                                        {
+                                            <MudExpansionPanel Text="Solo Mode Messages">
+                                                <WebUIOver.Client.Pages.Components.Customize.Inner.CommunicationMessageGroup2 
+                                                CustomMessageGroup="@CustomizeCardContext.CustomMessageGroupSetting.SoloGroup" 
+                                                EnableImagePreview="@EnableImagePreview" 
+                                                Templates="@CustomMessageTemplateService.GetMessageTemplates().OpenTemplates"/>
+                                            </MudExpansionPanel>
+                                            <MudExpansionPanel Text="Team Mode Messages">
+                                                <WebUIOver.Client.Pages.Components.Customize.Inner.CommunicationMessageGroup2 
+                                                CustomMessageGroup="@CustomizeCardContext.CustomMessageGroupSetting.TeamGroup" 
+                                                EnableImagePreview="@EnableImagePreview" 
+                                                Templates="@CustomMessageTemplateService.GetMessageTemplates().OpenTemplates"/>
+                                            </MudExpansionPanel>
+                                            <MudExpansionPanel Text="InstantTeam Mode Messages">
+                                                <WebUIOver.Client.Pages.Components.Customize.Inner.CommunicationMessageGroup2 
+                                                CustomMessageGroup="@CustomizeCardContext.CustomMessageGroupSetting.InstantTeamGroup" 
+                                                EnableImagePreview="@EnableImagePreview" 
+                                                Templates="@CustomMessageTemplateService.GetMessageTemplates().OpenTemplates"/>
+                                            </MudExpansionPanel>
+                                        }
+                                        else
+                                        {
+                                            <MudExpansionPanel Text="@localizer["communicationmessage_prebattle"]">
+                                                <WebUIOver.Client.Pages.Components.Customize.Inner.CommunicationMessageGroup 
                                                 CustomMessageGroup="@CustomizeCardContext.CustomMessageGroupSetting.StartGroup" 
                                                 EnableImagePreview="@EnableImagePreview" 
                                                 Templates="@CustomMessageTemplateService.GetMessageTemplates().OpenTemplates"/>
-                                        </MudExpansionPanel>
-                                        <MudExpansionPanel Text="@localizer["communicationmessage_inbattle"]">
-                                            <WebUIOver.Client.Pages.Components.Customize.Inner.CommunicationMessageGroup 
+                                            </MudExpansionPanel>
+                                            <MudExpansionPanel Text="@localizer["communicationmessage_inbattle"]">
+                                                <WebUIOver.Client.Pages.Components.Customize.Inner.CommunicationMessageGroup 
                                                 CustomMessageGroup="@CustomizeCardContext.CustomMessageGroupSetting.InBattleGroup" 
                                                 EnableImagePreview="@EnableImagePreview"
                                                 Templates="@CustomMessageTemplateService.GetMessageTemplates().BattleTemplates"/>
-                                        </MudExpansionPanel>
-                                        <MudExpansionPanel Text="@localizer["communicationmessage_postbattle"]">
-                                            <WebUIOver.Client.Pages.Components.Customize.Inner.CommunicationMessageGroup 
+                                            </MudExpansionPanel>
+                                            <MudExpansionPanel Text="@localizer["communicationmessage_postbattle"]">
+                                                <WebUIOver.Client.Pages.Components.Customize.Inner.CommunicationMessageGroup 
                                                 CustomMessageGroup="@CustomizeCardContext.CustomMessageGroupSetting.ResultGroup" 
                                                 EnableImagePreview="@EnableImagePreview"
                                                 Templates="@CustomMessageTemplateService.GetMessageTemplates().ResultTemplates"/>
-                                        </MudExpansionPanel>
-                                        <MudExpansionPanel Text="@localizer["communicationmessage_online_shuffle_prebattle"]">
-                                            <WebUIOver.Client.Pages.Components.Customize.Inner.CommunicationMessageGroup 
+                                            </MudExpansionPanel>
+                                            <MudExpansionPanel Text="@localizer["communicationmessage_online_shuffle_prebattle"]">
+                                                <WebUIOver.Client.Pages.Components.Customize.Inner.CommunicationMessageGroup 
                                                 CustomMessageGroup="@CustomizeCardContext.CustomMessageGroupSetting.OnlineShuffleStartGroup" 
                                                 EnableImagePreview="@EnableImagePreview"
                                                 Templates="@CustomMessageTemplateService.GetMessageTemplates().OpenTemplates"/>
-                                        </MudExpansionPanel>
-                                        <MudExpansionPanel Text="@localizer["communicationmessage_online_shuffle_inbattle"]">
-                                            <WebUIOver.Client.Pages.Components.Customize.Inner.CommunicationMessageGroup 
+                                            </MudExpansionPanel>
+                                            <MudExpansionPanel Text="@localizer["communicationmessage_online_shuffle_inbattle"]">
+                                                <WebUIOver.Client.Pages.Components.Customize.Inner.CommunicationMessageGroup 
                                                 CustomMessageGroup="@CustomizeCardContext.CustomMessageGroupSetting.OnlineShuffleInBattleGroup" 
                                                 EnableImagePreview="@EnableImagePreview"
                                                 Templates="@CustomMessageTemplateService.GetMessageTemplates().BattleTemplates"/>
-                                        </MudExpansionPanel>
-                                        <MudExpansionPanel Text="@localizer["communicationmessage_online_shuffle_postbattle"]">
-                                            <WebUIOver.Client.Pages.Components.Customize.Inner.CommunicationMessageGroup 
+                                            </MudExpansionPanel>
+                                            <MudExpansionPanel Text="@localizer["communicationmessage_online_shuffle_postbattle"]">
+                                                <WebUIOver.Client.Pages.Components.Customize.Inner.CommunicationMessageGroup 
                                                 CustomMessageGroup="@CustomizeCardContext.CustomMessageGroupSetting.OnlineShuffleResultGroup" 
                                                 EnableImagePreview="@EnableImagePreview"
                                                 Templates="@CustomMessageTemplateService.GetMessageTemplates().ResultTemplates"/>
-                                        </MudExpansionPanel>
+                                            </MudExpansionPanel>
+                                        }
                                     </MudForm>
                                 </MudExpansionPanels>
                             </MudItem>
@@ -99,7 +134,7 @@
     [Parameter]
     public bool EnableImagePreview { get; set; } = true;
 
-    MudForm _messageForm;
+    MudForm _messageForm = default!;
 
     string ConvertMessagePosition(MessagePosition messagePosition)
     {

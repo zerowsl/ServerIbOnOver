@@ -75,12 +75,13 @@ namespace ServerOver.Persistence
         
         // Message Domain
         public DbSet<MessageSetting> MessageSettingDbSet { get; set; }
-        public DbSet<OpeningMessage> OpeningMessageDbSet { get; set; }
-        public DbSet<PlayingMessage> PlayingMessageDbSet { get; set; }
-        public DbSet<ResultMessage> ResultMessageDbSet { get; set; }
-        public DbSet<OnlineShuffleOpeningMessage> OnlineShuffleOpeningMessageDbSet { get; set; }
-        public DbSet<OnlineShufflePlayingMessage> OnlineShufflePlayingMessageDbSet { get; set; }
-        public DbSet<OnlineShuffleResultMessage> OnlineShuffleResultMessageDbSet { get; set; }
+        [Obsolete("ob")] public DbSet<OpeningMessage> OpeningMessageDbSet { get; set; }
+        [Obsolete("ob")] public DbSet<PlayingMessage> PlayingMessageDbSet { get; set; }
+        [Obsolete("ob")] public DbSet<ResultMessage> ResultMessageDbSet { get; set; }
+        [Obsolete("ob")] public DbSet<OnlineShuffleOpeningMessage> OnlineShuffleOpeningMessageDbSet { get; set; }
+        [Obsolete("ob")] public DbSet<OnlineShufflePlayingMessage> OnlineShufflePlayingMessageDbSet { get; set; }
+        [Obsolete("ob")] public DbSet<OnlineShuffleResultMessage> OnlineShuffleResultMessageDbSet { get; set; }
+        public DbSet<ComandMessageData> ComandMessageDataDbSet { get; set; }
         
         // Sticker and Tracker Domain
         public DbSet<MobileSuitSticker> MobileSuitStickerDbSet { get; set; }

@@ -13,7 +13,10 @@ public sealed class CustomConfigs
 	
 	public bool EabTriadCpuShowSelectOptions { get; set; } = false;
 	public bool EabTriadGroup { get; set; } = false;
-	public bool EnableForceToSoloWhenSaveQuickStartInfoIfGameModeIs7 { get; set; } = false;
+    public uint EabEditCommandMesaageData { get; set; }
+	
+	public bool ShowNewCardTip { get; set; }
+    public bool EnableForceToSoloWhenSaveQuickStartInfoIfGameModeIs7 { get; set; } = false;
     
     public ClassMatchGConfigs ClassMatchG { get; set; } = new();
 

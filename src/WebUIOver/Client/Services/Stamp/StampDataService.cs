@@ -25,6 +25,11 @@ public class StampDataService : IStampDataService
     {
         var stampList = await _client.GetFromJsonAsync<List<GeneralPreview>>("data/messages/Stamps.json");
         stampList.ThrowIfNull();
+        foreach (var stamp in stampList)
+        {
+            if (string.IsNullOrEmpty(stamp.Existence)) continue;
+            else if (stamp.Id < 10000) stamp.Id += 10000;
+        }
         _stamps = _generalPreviewService.CreateGeneralPreviewDictionary(stampList);
         _sortedStampsList = _generalPreviewService.CreateSortedGeneralPreviewList(stampList);
     }

@@ -361,14 +361,14 @@ public partial class Response2
             public uint p30 { get; set; } = 0;
             
             [global::ProtoBuf.ProtoMember(31, Name = @"solo_command_messages", IsRequired = true)]
-            public CommandMessageData p31 { get; } = new();
+            public CommandMessageData SoloCommandMessages { get; set; }
             [global::ProtoBuf.ProtoMember(32, Name = @"team_command_messages", IsRequired = true)]
-            public CommandMessageData p32 { get; } = new();
+            public CommandMessageData TeamCommandMessages { get; set; }
             [global::ProtoBuf.ProtoMember(33, Name = @"instant_team_command_messages", IsRequired = true)]
-            public CommandMessageData p33 { get; } = new();
+            public CommandMessageData InstantTeamCommandMessages { get; set; }
             
             [global::ProtoBuf.ProtoMember(34, Name = @"command_message_auto_flag", IsRequired = true)]
-            public uint p34 { get; set; } = 0;
+            public bool command_message_auto_flag { get; set; } = false;
             
             [global::ProtoBuf.ProtoMember(35, Name = "save_data_info")]
             public VsRouteBattleDataGroup VsRouteBattleData { get; set; }
@@ -453,34 +453,34 @@ public partial class Response2
                     => global::ProtoBuf.Extensible.GetExtensionObject(ref __pbn__extensionData, createIfMissing);
 
                 [global::ProtoBuf.ProtoMember(1, Name = @"start_message_id", IsRequired = true)]
-                public uint start_message_id { get; set; }
+                public uint StartMessageId { get; set; }
                 [global::ProtoBuf.ProtoMember(2, Name = @"start_message_text", IsRequired = true)]
-                public string start_message_text { get; set; } = "";
+                public string StartMessageText { get; set; } = "";
 
                 [global::ProtoBuf.ProtoMember(3, Name = @"up_message_id", IsRequired = true)]
-                public uint up_message_id { get; set; }
+                public uint UpMessageId { get; set; }
                 [global::ProtoBuf.ProtoMember(4, Name = @"up_message_text", IsRequired = true)]
-                public string up_message_text { get; set; } = "";
+                public string UpMessageText { get; set; } = "";
                 
                 [global::ProtoBuf.ProtoMember(5, Name = @"down_message_id", IsRequired = true)]
-                public uint down_message_id { get; set; } = 0;
+                public uint DownMessageId { get; set; } = 0;
                 [global::ProtoBuf.ProtoMember(6, Name = @"down_message_text", IsRequired = true)]
-                public string down_message_text { get; set; } = "";
+                public string DownMessageText { get; set; } = "";
                 
                 [global::ProtoBuf.ProtoMember(7, Name = @"left_message_id", IsRequired = true)]
-                public uint left_message_id { get; set; } = 0;
+                public uint LeftMessageId { get; set; } = 0;
                 [global::ProtoBuf.ProtoMember(8, Name = @"left_message_text", IsRequired = true)]
-                public string left_message_text { get; set; } = "";
+                public string LeftMessageText { get; set; } = "";
                 
                 [global::ProtoBuf.ProtoMember(9, Name = @"right_message_id", IsRequired = true)]
-                public uint right_message_id { get; set; } = 0;
+                public uint RightMessageId { get; set; } = 0;
                 [global::ProtoBuf.ProtoMember(10, Name = @"right_message_text", IsRequired = true)]
-                public string right_message_text { get; set; } = "";
+                public string RightMessageText { get; set; } = "";
                 
                 [global::ProtoBuf.ProtoMember(11, Name = @"end_message_id", IsRequired = true)]
-                public uint end_message_id { get; set; } = 0;
+                public uint EndMessageId { get; set; } = 0;
                 [global::ProtoBuf.ProtoMember(12, Name = @"end_message_text", IsRequired = true)]
-                public string end_message_text { get; set; } = "";
+                public string EndMessageText { get; set; } = "";
 
             }
             

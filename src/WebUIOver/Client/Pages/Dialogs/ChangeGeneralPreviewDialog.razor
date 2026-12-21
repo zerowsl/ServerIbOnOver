@@ -112,9 +112,12 @@
                         @{
                             var imagePath = $"{ImagePathPrefix}/{context.Id}.webp";
                         }
-                        <MudImage ObjectPosition="ObjectPosition.Center" Src="@imagePath" Fluid="true"
-                                  Width="Width"
-                                  ObjectFit="ObjectFit.Cover" Class="rounded-lg"/>
+                        @if (!(Mode == "Stamps" && context.Id <= 1))
+                        {
+                            <MudImage ObjectPosition="ObjectPosition.Center" Src="@imagePath" Fluid="true"
+                                      Width="Width"
+                                      ObjectFit="ObjectFit.Cover" Class="rounded-lg"/>
+                        }
                     </MudTd>
                 }
                 @{
@@ -262,6 +265,7 @@
             return CommonDataService.GetStagesSortedById();
         }
         
+        // if (Mode == "Stamps")
         return StampDataService.GetStampsSortedById();
     }
 
@@ -332,6 +336,7 @@
             return CommonDataService.GetStageById(id);
         }
         
+        // if (Mode == "Stamps")
         return StampDataService.GetStampById(id);
     }
 

@@ -19,5 +19,13 @@ public static partial class ConfigsResponseMapper
 		nameof(CardServerConfig.CustomConfigs.EabTriadGroup),
         nameof(ConfigsResponse.EnableTriadGroup)
     )]
+    [MapProperty(
+        nameof(CardServerConfig.CustomConfigs.EabEditCommandMesaageData),
+        nameof(ConfigsResponse.EditCommandMesaageData)
+    )]
+	[MapProperty(
+        nameof(CardServerConfig.CustomConfigs.ShowNewCardTip),
+        nameof(ConfigsResponse.ShowNewCardTip)
+    )]
     public static partial ConfigsResponse ToConfigsResponse(this CardServerConfig c);
 }
