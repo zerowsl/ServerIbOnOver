@@ -7,7 +7,7 @@
 * [房内其他人配置操作](./uu/2.房内其他人配置操作.md)
 
 注意：
-* 本地同屏多开，可能不能激活match服务而无法进行店外匹配。因为本地同屏时多数启动器会把LM的配置里的DisableSocketHook改了..
+* 本地同屏多开，可能不能激活match服务而无法进行店外匹配。因为本地同屏时多数启动器会把pcb的配置里的DisableSocketHook改了..
 
 # 其他参考
 - [单人店外ClassMatchG下的1(+cpu)vs1(+cpu)](./media/单人店外ClassMatchG下的1(+cpu)vs1(+cpu).png)
@@ -20,3 +20,4 @@
 
   </details>
 - [其他联机软件示例](./media/Fluux+其他启动器示例.png)
+- [关于店外的简易LM说明](../关于店外的简易LM说明.txt)
